@@ -1,0 +1,25 @@
+{
+  "sectionId": "photography",
+  "title": "Photography & Content Creation",
+  "items": [
+    {
+      "id": "life-daejeon",
+      "title": "Life in Daejeon",
+      "description": "Series ảnh cuộc sống du học tại Mokwon, 50+ ảnh",
+      "type": "photo"
+    },
+    {
+      "id": "tech-talk-shorts",
+      "title": "Tech Talk Shorts",
+      "description": "Video ngắn giải thích khái niệm CS, 10+ episodes",
+      "type": "video"
+    },
+    {
+      "id": "portfolio-shoot",
+      "title": "Portfolio Shoot",
+      "description": "Chụp portrait chuyên nghiệp cho sinh viên",
+      "type": "photo"
+    }
+  ],
+  "tools": ["Lightroom", "CapCut", "Premiere Pro", "Canva"]
+}

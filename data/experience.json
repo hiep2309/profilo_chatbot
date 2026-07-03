@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "period": "2025 — Present",
+      "title": "Freelance Web Developer",
+      "company": "Remote",
+      "highlights": [
+        "Phát triển VN Insight — nền tảng du lịch Việt Nam với AI Trip Planner",
+        "Xây dựng Thanh Nga Profilo — portfolio cá nhân trên Vercel",
+        "Tích hợp AI chatbot vào website"
+      ]
+    },
+    {
+      "period": "2024 — 2025",
+      "title": "Teaching Assistant — Programming Lab",
+      "company": "Mokwon University",
+      "highlights": [
+        "Hỗ trợ sinh viên năm 1 trong lab C/C++ và Python",
+        "Tổ chức buổi review code hàng tuần",
+        "Hỗ trợ 30+ sinh viên mỗi học kỳ"
+      ]
+    },
+    {
+      "period": "2024",
+      "title": "Content Creator Intern",
+      "company": "Remote",
+      "highlights": [
+        "Sản xuất nội dung ảnh & video ngắn",
+        "Tăng engagement 25% trong 3 tháng"
+      ]
+    }
+  ]
+}

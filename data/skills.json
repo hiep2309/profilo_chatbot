@@ -1,0 +1,30 @@
+{
+  "technical": {
+    "languages": [
+      { "name": "Python", "level": "Proficient" },
+      { "name": "JavaScript", "level": "Proficient" },
+      { "name": "TypeScript", "level": "Intermediate" },
+      { "name": "Java", "level": "Intermediate" },
+      { "name": "C/C++", "level": "Intermediate" },
+      { "name": "SQL", "level": "Familiar" }
+    ],
+    "frameworks": [
+      { "name": "Next.js", "level": "Intermediate" },
+      { "name": "React", "level": "Intermediate" },
+      { "name": "Node.js", "level": "Intermediate" },
+      { "name": "Flask", "level": "Familiar" },
+      { "name": "Tailwind CSS", "level": "Intermediate" }
+    ],
+    "tools": [
+      { "name": "Git", "level": "Proficient" },
+      { "name": "Vercel", "level": "Intermediate" },
+      { "name": "Docker", "level": "Intermediate" },
+      { "name": "VS Code", "level": "Proficient" }
+    ]
+  },
+  "ai": {
+    "core": ["Prompt Engineering", "LLM Workflows", "AI Automation", "RAG"],
+    "tools": ["ChatGPT", "Cursor", "Claude", "GitHub Copilot", "Vercel AI SDK"],
+    "useCases": ["Code generation", "Content creation", "Portfolio assistants", "Workflow automation"]
+  }
+}

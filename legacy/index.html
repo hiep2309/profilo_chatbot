@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Portfolio — Du học sinh Mokwon University | Computer Science & English | Developer & Content Creator" />
+  <meta name="keywords" content="Mokwon University, Computer Science, Portfolio, Developer, AI, Photography" />
+  <title>Portfolio | Mokwon University — CS & English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="nav__logo">Portfolio</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#photography" class="nav__link">Creative</a></li>
+        <li><a href="#education" class="nav__link">Education</a></li>
+        <li><a href="#contact" class="nav__link nav__link--cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__bg"></div>
+      <div class="container hero__content">
+        <p class="hero__badge fade-in">Mokwon University · Computer Science & English</p>
+        <h1 class="hero__title fade-in">
+          Xin chào, tôi là<br />
+          <span class="hero__name">WooJiMin</span>
+        </h1>
+        <p class="hero__objective fade-in">
+          Sinh viên Khoa học Máy tính & Tiếng Anh tại Mokwon University, định hướng trở thành
+          <strong>Full-stack Developer</strong> kết hợp <strong>AI & Content Creation</strong>.
+        </p>
+        <div class="hero__actions fade-in">
+          <a href="#projects" class="btn btn--primary">Xem dự án</a>
+          <a href="#contact" class="btn btn--outline">Liên hệ</a>
+        </div>
+        <div class="hero__scroll fade-in">
+          <span>Scroll</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">01 — About Me</span>
+          <h2 class="section__title">Về tôi</h2>
+        </div>
+        <div class="about__grid">
+          <div class="about__image">
+            <div class="about__avatar">
+              <span>📷</span>
+              <p>Thêm ảnh của bạn</p>
+            </div>
+          </div>
+          <div class="about__text">
+            <p>
+              Tôi là du học sinh tại <strong>Mokwon University</strong>, Hàn Quốc, theo học ngành
+              <strong>Khoa học Máy tính</strong> và <strong>Tiếng Anh</strong>. Sự kết hợp này giúp tôi
+              vừa có nền tảng kỹ thuật vững chắc, vừa giao tiếp hiệu quả trong môi trường quốc tế.
+            </p>
+            <p>
+              Điểm mạnh của tôi là khả năng học nhanh, tư duy logic và đam mê ứng dụng công nghệ —
+              đặc biệt AI — vào các dự án thực tế. Tôi thích xây dựng sản phẩm có giao diện đẹp,
+              trải nghiệm người dùng tốt và giá trị rõ ràng.
+            </p>
+            <p>
+              Định hướng của tôi là phát triển sự nghiệp trong lĩnh vực phát triển phần mềm,
+              kết hợp kỹ năng lập trình với sáng tạo nội dung (ảnh, video) để tạo ra portfolio
+              và thương hiệu cá nhân khác biệt.
+            </p>
+            <div class="about__highlights">
+              <div class="highlight">
+                <span class="highlight__num">2</span>
+                <span class="highlight__label">Ngành học</span>
+              </div>
+              <div class="highlight">
+                <span class="highlight__num">KR</span>
+                <span class="highlight__label">Du học Hàn Quốc</span>
+              </div>
+              <div class="highlight">
+                <span class="highlight__num">AI</span>
+                <span class="highlight__label">Định hướng</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">02 — Skills</span>
+          <h2 class="section__title">Kỹ năng</h2>
+        </div>
+        <div class="skills__grid">
+          <!-- Technical Skills -->
+          <div class="skills__card">
+            <div class="skills__card-header">
+              <span class="skills__icon">⚙️</span>
+              <h3>Technical Skills</h3>
+            </div>
+            <div class="skill-group">
+              <h4>Languages</h4>
+              <div class="skill-tags">
+                <span class="tag tag--proficient">Python <em>Proficient</em></span>
+                <span class="tag tag--proficient">JavaScript <em>Proficient</em></span>
+                <span class="tag tag--intermediate">Java <em>Intermediate</em></span>
+                <span class="tag tag--intermediate">C/C++ <em>Intermediate</em></span>
+                <span class="tag tag--familiar">SQL <em>Familiar</em></span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Frameworks & Libraries</h4>
+              <div class="skill-tags">
+                <span class="tag tag--intermediate">React <em>Intermediate</em></span>
+                <span class="tag tag--intermediate">Node.js <em>Intermediate</em></span>
+                <span class="tag tag--familiar">Flask <em>Familiar</em></span>
+                <span class="tag tag--familiar">HTML/CSS <em>Proficient</em></span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Tools</h4>
+              <div class="skill-tags">
+                <span class="tag tag--proficient">Git <em>Proficient</em></span>
+                <span class="tag tag--intermediate">Docker <em>Intermediate</em></span>
+                <span class="tag tag--intermediate">VS Code <em>Proficient</em></span>
+                <span class="tag tag--familiar">Linux <em>Familiar</em></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Skills -->
+          <div class="skills__card skills__card--ai">
+            <div class="skills__card-header">
+              <span class="skills__icon">🤖</span>
+              <h3>AI Skills</h3>
+            </div>
+            <div class="skill-group">
+              <h4>Core</h4>
+              <div class="skill-tags">
+                <span class="tag tag--ai">Prompt Engineering</span>
+                <span class="tag tag--ai">LLM Workflows</span>
+                <span class="tag tag--ai">AI Automation</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Tools</h4>
+              <div class="skill-tags">
+                <span class="tag tag--ai">ChatGPT</span>
+                <span class="tag tag--ai">Cursor</span>
+                <span class="tag tag--ai">Claude</span>
+                <span class="tag tag--ai">GitHub Copilot</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Use Cases</h4>
+              <div class="skill-tags">
+                <span class="tag tag--ai">Code generation</span>
+                <span class="tag tag--ai">Content creation</span>
+                <span class="tag tag--ai">Data analysis</span>
+                <span class="tag tag--ai">Workflow automation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="skills__legend">
+          <span><i class="legend-dot legend-dot--proficient"></i> Proficient</span>
+          <span><i class="legend-dot legend-dot--intermediate"></i> Intermediate</span>
+          <span><i class="legend-dot legend-dot--familiar"></i> Familiar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">03 — Projects</span>
+          <h2 class="section__title">Dự án nổi bật</h2>
+        </div>
+        <div class="projects__grid">
+          <article class="project-card">
+            <div class="project-card__visual project-card__visual--1">
+              <span class="project-card__num">01</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span>React</span><span>Node.js</span><span>AI</span>
+              </div>
+              <h3>Personal Portfolio Website</h3>
+              <p>
+                Website portfolio cá nhân responsive, tối ưu SEO, tích hợp animation mượt mà.
+                Xây dựng để showcase dự án và kỹ năng cho nhà tuyển dụng.
+              </p>
+              <ul class="project-card__results">
+                <li>100% responsive trên mobile/tablet/desktop</li>
+                <li>Lighthouse score &gt; 90</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#" class="project-link">Live Demo →</a>
+                <a href="#" class="project-link project-link--muted">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__visual project-card__visual--2">
+              <span class="project-card__num">02</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span>Python</span><span>Flask</span><span>LLM</span>
+              </div>
+              <h3>AI Study Assistant</h3>
+              <p>
+                Ứng dụng hỗ trợ học tập sử dụng LLM để tóm tắt tài liệu, tạo flashcard và
+                trả lời câu hỏi. Phục vụ sinh viên quốc tế học song ngữ.
+              </p>
+              <ul class="project-card__results">
+                <li>Giảm 40% thời gian ôn tập</li>
+                <li>Hỗ trợ tiếng Anh & tiếng Việt</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#" class="project-link">Live Demo →</a>
+                <a href="#" class="project-link project-link--muted">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__visual project-card__visual--3">
+              <span class="project-card__num">03</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__tags">
+                <span>JavaScript</span><span>API</span>
+              </div>
+              <h3>Campus Event Tracker</h3>
+              <p>
+                Web app theo dõi sự kiện tại Mokwon University — lọc theo ngày, loại sự kiện,
+                đăng ký tham gia. Dự án môn học kết hợp teamwork.
+              </p>
+              <ul class="project-card__results">
+                <li>Team 4 người, vai trò Full-stack</li>
+                <li>200+ sự kiện được index</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#" class="project-link">Live Demo →</a>
+                <a href="#" class="project-link project-link--muted">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">04 — Experience</span>
+          <h2 class="section__title">Kinh nghiệm</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">2025 — Hiện tại</span>
+              <h3>Freelance Web Developer</h3>
+              <p class="timeline__company">Tự do · Remote</p>
+              <ul>
+                <li>Phát triển landing page và portfolio cho khách hàng cá nhân</li>
+                <li>Tích hợp AI chatbot vào website sử dụng OpenAI API</li>
+                <li>Tối ưu performance, đạt Lighthouse score trung bình 92+</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">2024 — 2025</span>
+              <h3>Teaching Assistant — Programming Lab</h3>
+              <p class="timeline__company">Mokwon University · Daejeon, Korea</p>
+              <ul>
+                <li>Hỗ trợ sinh viên năm 1 trong lab C/C++ và Python</li>
+                <li>Chấm bài và tổ chức buổi review code hàng tuần</li>
+                <li>Hỗ trợ 30+ sinh viên mỗi học kỳ</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <div class="timeline__marker"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">2024</span>
+              <h3>Content Creator Intern</h3>
+              <p class="timeline__company">[Tên công ty/CLB] · Remote</p>
+              <ul>
+                <li>Sản xuất nội dung ảnh & video ngắn cho social media</li>
+                <li>Tăng engagement 25% trong 3 tháng</li>
+                <li>Quản lý lịch đăng bài và phân tích metrics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography & Content -->
+    <section class="section" id="photography">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">05 — Creative</span>
+          <h2 class="section__title">Photography & Content Creation</h2>
+        </div>
+        <div class="creative__intro">
+          <p>
+            Ngoài lập trình, tôi đam mê nhiếp ảnh và sáng tạo nội dung — kỹ năng này giúp tôi
+            thiết kế UI đẹp hơn và xây dựng thương hiệu cá nhân trên mạng xã hội.
+          </p>
+        </div>
+        <div class="creative__grid">
+          <div class="creative__info">
+            <div class="creative__block">
+              <h4>Loại nội dung</h4>
+              <ul>
+                <li>Portrait & lifestyle</li>
+                <li>Ảnh sản phẩm</li>
+                <li>Video ngắn (Reels, Shorts)</li>
+                <li>Du học / campus vlog</li>
+              </ul>
+            </div>
+            <div class="creative__block">
+              <h4>Công cụ</h4>
+              <ul>
+                <li>Camera: [Sony/Canon/iPhone]</li>
+                <li>Lightroom, Photoshop</li>
+                <li>CapCut, Premiere Pro</li>
+                <li>Canva</li>
+              </ul>
+            </div>
+            <div class="creative__links">
+              <a href="#" class="btn btn--outline btn--sm">Instagram</a>
+              <a href="#" class="btn btn--outline btn--sm">Behance</a>
+              <a href="#" class="btn btn--outline btn--sm">YouTube</a>
+            </div>
+          </div>
+          <div class="creative__gallery">
+            <div class="gallery__item gallery__item--1"><span>Ảnh 1</span></div>
+            <div class="gallery__item gallery__item--2"><span>Ảnh 2</span></div>
+            <div class="gallery__item gallery__item--3"><span>Ảnh 3</span></div>
+            <div class="gallery__item gallery__item--4"><span>Video</span></div>
+          </div>
+        </div>
+        <div class="creative__projects">
+          <h4>Dự án sáng tạo nổi bật</h4>
+          <div class="creative__project-list">
+            <div class="creative-project">
+              <strong>"Life in Daejeon"</strong> — Series ảnh ghi lại cuộc sống du học tại Mokwon, 50+ ảnh
+            </div>
+            <div class="creative-project">
+              <strong>"Tech Talk Shorts"</strong> — Video ngắn giải thích khái niệm CS, 10+ episodes
+            </div>
+            <div class="creative-project">
+              <strong>"Portfolio Shoot"</strong> — Chụp portrait chuyên nghiệp cho sinh viên
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section section--alt" id="education">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label">06 — Education</span>
+          <h2 class="section__title">Học vấn & Chứng chỉ</h2>
+        </div>
+        <div class="edu__grid">
+          <div class="edu__card edu__card--main">
+            <div class="edu__icon">🎓</div>
+            <h3>Mokwon University</h3>
+            <p class="edu__degree">Bachelor — Computer Science & English</p>
+            <p class="edu__meta">Daejeon, South Korea · 2023 — Hiện tại</p>
+            <ul class="edu__activities">
+              <li>GPA: [X.XX/4.5] — cập nhật nếu tốt</li>
+              <li>Thành viên CLB Lập trình / IT Society</li>
+              <li>Tham gia hackathon và cuộc thi lập trình</li>
+              <li>Học bổng du học [nếu có]</li>
+            </ul>
+          </div>
+          <div class="edu__certs">
+            <h4>Certifications</h4>
+            <div class="cert-list">
+              <div class="cert-item">
+                <div class="cert-item__info">
+                  <strong>TOEIC / IELTS / TOPIK</strong>
+                  <span>[Tổ chức] · [Năm] · Score: [XXX]</span>
+                </div>
+                <a href="#" class="cert-item__link">Verify →</a>
+              </div>
+              <div class="cert-item">
+                <div class="cert-item__info">
+                  <strong>Google IT Support / AWS Cloud</strong>
+                  <span>Coursera / AWS · [Năm]</span>
+                </div>
+                <a href="#" class="cert-item__link">Verify →</a>
+              </div>
+              <div class="cert-item">
+                <div class="cert-item__info">
+                  <strong>[Chứng chỉ khác]</strong>
+                  <span>[Tổ chức] · [Năm]</span>
+                </div>
+                <a href="#" class="cert-item__link">Verify →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__label">07 — Contact</span>
+          <h2 class="section__title">Liên hệ</h2>
+          <p class="section__subtitle">Sẵn sàng cho cơ hội thực tập, freelance hoặc collaboration!</p>
+        </div>
+        <div class="contact__grid">
+          <a href="mailto:your.email@example.com" class="contact__card">
+            <span class="contact__icon">✉️</span>
+            <span class="contact__label">Email</span>
+            <span class="contact__value">your.email@example.com</span>
+          </a>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="contact__card">
+            <span class="contact__icon">💼</span>
+            <span class="contact__label">LinkedIn</span>
+            <span class="contact__value">linkedin.com/in/yourprofile</span>
+          </a>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="contact__card">
+            <span class="contact__icon">💻</span>
+            <span class="contact__label">GitHub</span>
+            <span class="contact__value">github.com/yourusername</span>
+          </a>
+          <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener" class="contact__card">
+            <span class="contact__icon">📸</span>
+            <span class="contact__label">Instagram</span>
+            <span class="contact__value">@yourhandle</span>
+          </a>
+        </div>
+        <form class="contact__form" id="contactForm">
+          <div class="form__row">
+            <input type="text" name="name" placeholder="Tên của bạn" required />
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+          <textarea name="message" rows="4" placeholder="Tin nhắn của bạn..." required></textarea>
+          <button type="submit" class="btn btn--primary btn--full">Gửi tin nhắn</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 [Tên của bạn]. Built with passion at Mokwon University.</p>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </footer>
+
+  <!-- Chatbot woojimin -->
+  <div class="chatbot" id="chatbot">
+    <button class="chatbot__toggle" id="chatToggle" aria-label="Mở chat woojimin">
+      <span class="chatbot__toggle-icon">💬</span>
+      <span class="chatbot__toggle-label">woojimin</span>
+    </button>
+    <div class="chatbot__panel" id="chatPanel">
+      <div class="chatbot__header">
+        <div class="chatbot__avatar">W</div>
+        <div class="chatbot__info">
+          <strong>woojimin</strong>
+          <span>Trợ lý của WooJiMin · Online</span>
+        </div>
+        <button class="chatbot__close" id="chatClose" aria-label="Đóng chat">✕</button>
+      </div>
+      <div class="chatbot__messages" id="chatMessages"></div>
+      <div class="chatbot__quick" id="chatQuickReplies"></div>
+      <form class="chatbot__form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Hỏi về WooJiMin..." autocomplete="off" />
+        <button type="submit" aria-label="Gửi">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

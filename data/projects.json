@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "vn-insight",
+      "title": "VN Insight — Du lịch Việt Nam",
+      "description": "Nền tảng khám phá du lịch Việt Nam: điểm đến, tour, cẩm nang, bản đồ GPS, thời tiết. AI Trip Planner & AI Food Explorer.",
+      "tech": ["Next.js", "AI", "Vercel", "Maps"],
+      "url": "https://vninsight.vercel.app/vi",
+      "highlights": ["Đa ngôn ngữ vi/en", "AI ước tính lộ trình", "Tour cộng đồng"]
+    },
+    {
+      "id": "thanh-nga-profilo",
+      "title": "Thanh Nga Profilo",
+      "description": "Website portfolio cá nhân — thiết kế hiện đại, responsive, deploy Vercel.",
+      "tech": ["Next.js", "React", "Vercel"],
+      "url": "https://thanhnga-profilo-git-main-hiep2309s-projects.vercel.app/",
+      "highlights": ["Mobile-first", "Freelance project"]
+    },
+    {
+      "id": "hiep-portfolio",
+      "title": "Hiệp Portfolio",
+      "description": "Portfolio cá nhân với AI Assistant, dark mode, animations, responsive.",
+      "tech": ["Next.js", "TypeScript", "OpenAI", "Framer Motion"],
+      "url": "#",
+      "highlights": ["AI Assistant tích hợp", "Premium UX"]
+    }
+  ]
+}

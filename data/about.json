@@ -1,0 +1,20 @@
+{
+  "name": "Hiệp",
+  "fullName": "WooJiMin (Hiệp)",
+  "title": "Full-stack Developer & AI Enthusiast",
+  "location": "Daejeon, South Korea",
+  "school": "Mokwon University",
+  "major": "Computer Science & English",
+  "summary": "Du học sinh tại Mokwon University, Hàn Quốc, theo học ngành Khoa học Máy tính và Tiếng Anh. Định hướng trở thành Full-stack Developer kết hợp AI & Content Creation.",
+  "highlights": [
+    { "label": "2 ngành học", "value": "CS & English" },
+    { "label": "Du học", "value": "Hàn Quốc" },
+    { "label": "Định hướng", "value": "AI & Web" }
+  ],
+  "strengths": [
+    "Học nhanh, tư duy logic",
+    "Ứng dụng AI vào dự án thực tế",
+    "UI/UX và content creation"
+  ],
+  "cvUrl": "/cv.pdf"
+}
