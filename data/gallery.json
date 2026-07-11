@@ -5,7 +5,7 @@
     {
       "id": "life-daejeon",
       "title": "Life in Daejeon",
-      "description": "Series ảnh cuộc sống du học tại Mokwon, 50+ ảnh",
+      "description": "Series ảnh ghi lại cuộc sống du học tại Mokwon, 50+ ảnh",
       "type": "photo"
     },
     {
@@ -21,5 +21,6 @@
       "type": "photo"
     }
   ],
-  "tools": ["Lightroom", "CapCut", "Premiere Pro", "Canva"]
+  "tools": ["Lightroom", "CapCut", "Premiere Pro", "Canva"],
+  "keywords": ["gallery", "photography", "creative", "photo", "video", "ảnh"]
 }

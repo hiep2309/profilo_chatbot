@@ -1,33 +1,39 @@
 {
   "items": [
     {
+      "id": "freelance-web",
       "period": "2025 — Present",
       "title": "Freelance Web Developer",
       "company": "Remote",
       "highlights": [
         "Phát triển VN Insight — nền tảng du lịch Việt Nam với AI Trip Planner",
         "Xây dựng Thanh Nga Profilo — portfolio cá nhân trên Vercel",
+        "Phát triển landing page và portfolio cho khách hàng cá nhân",
         "Tích hợp AI chatbot vào website"
       ]
     },
     {
+      "id": "ta-programming",
       "period": "2024 — 2025",
       "title": "Teaching Assistant — Programming Lab",
-      "company": "Mokwon University",
+      "company": "Mokwon University · Daejeon, Korea",
       "highlights": [
         "Hỗ trợ sinh viên năm 1 trong lab C/C++ và Python",
-        "Tổ chức buổi review code hàng tuần",
+        "Chấm bài và tổ chức buổi review code hàng tuần",
         "Hỗ trợ 30+ sinh viên mỗi học kỳ"
       ]
     },
     {
+      "id": "content-intern",
       "period": "2024",
       "title": "Content Creator Intern",
       "company": "Remote",
       "highlights": [
-        "Sản xuất nội dung ảnh & video ngắn",
-        "Tăng engagement 25% trong 3 tháng"
+        "Sản xuất nội dung ảnh & video ngắn cho social media",
+        "Tăng engagement 25% trong 3 tháng",
+        "Quản lý lịch đăng bài và phân tích metrics"
       ]
     }
-  ]
+  ],
+  "keywords": ["experience", "work", "freelance", "ta", "internship", "kinh nghiệm"]
 }

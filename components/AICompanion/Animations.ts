@@ -58,6 +58,10 @@ export const robotFloatY: Variants = {
     y: [0, -6, -2, -8, 0],
     transition: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
   },
+  typing: {
+    y: [0, -8, -3, -10, 0],
+    transition: { duration: 1.8, repeat: Infinity, ease: "easeInOut" },
+  },
 };
 
 /** Subtle squish breathing — bun-like bounce */
@@ -174,7 +178,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "love" as const,
     durationMs: 2200,
     reactions: ["I like that 😊", "Hihi~", "You're kind.", "So warm..."],
-    sound: "giggle" as const,
+    sound: "purr" as const,
   },
   {
     id: "tickle" as const,
@@ -185,7 +189,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "excited" as const,
     durationMs: 2500,
     reactions: ["Hahaha!", "Stop!! 😂", "Hehe~", "Too much!"],
-    sound: "giggle" as const,
+    sound: "laugh" as const,
   },
   {
     id: "high_five" as const,
@@ -196,7 +200,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "excited" as const,
     durationMs: 1800,
     reactions: ["Nice!", "Let's go!", "High five! ✋"],
-    sound: "boing" as const,
+    sound: "clap" as const,
   },
   {
     id: "shake_hand" as const,
@@ -207,7 +211,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "happy" as const,
     durationMs: 2000,
     reactions: ["Nice to meet you.", "Pleasure!", "Firm handshake!"],
-    sound: "click" as const,
+    sound: "handshake" as const,
   },
   {
     id: "feed_cookie" as const,
@@ -218,7 +222,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "love" as const,
     durationMs: 2400,
     reactions: ["Yummy!", "Delicious~", "More cookies please!"],
-    sound: "slurp" as const,
+    sound: "munch" as const,
   },
   {
     id: "give_coffee" as const,
@@ -229,7 +233,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "excited" as const,
     durationMs: 2200,
     reactions: ["I'm fully charged!", "Ahh~ perfect!", "Caffeine boost! ⚡"],
-    sound: "slurp" as const,
+    sound: "sip" as const,
   },
   {
     id: "sleep" as const,
@@ -252,7 +256,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "surprised" as const,
     durationMs: 1800,
     reactions: ["Good morning!", "I'm awake!", "Yawn~ hi!"],
-    sound: "chime" as const,
+    sound: "wake" as const,
     disabledWhen: "awake" as const,
   },
   {
@@ -275,7 +279,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "frozen" as const,
     durationMs: 2500,
     reactions: ["B-b-brrr!", "So cold!", "Ice cold..."],
-    sound: "chime" as const,
+    sound: "freeze" as const,
     disabledWhen: "frozen" as const,
   },
   {
@@ -287,7 +291,7 @@ export const INTERACTIONS_CONFIG = [
     emotion: "love" as const,
     durationMs: 2600,
     reactions: ["So warm...", "Thank you 💙", "Best hug ever!"],
-    sound: "sparkle" as const,
+    sound: "warm" as const,
     disabledWhen: "frozen" as const,
   },
   {
@@ -299,15 +303,8 @@ export const INTERACTIONS_CONFIG = [
     emotion: "surprised" as const,
     durationMs: 2800,
     reactions: ["For me?!", "Wow! Thank you!", "You're the best! 🎁"],
-    sound: "sparkle" as const,
+    sound: "gift" as const,
   },
 ] as const;
 
-export function getRobotFloatKey(
-  emotion: string
-): "idle" | "excited" | "sleepy" | "thinking" {
-  if (emotion === "excited") return "excited";
-  if (emotion === "sleepy") return "sleepy";
-  if (emotion === "thinking") return "thinking";
-  return "idle";
-}
+export { getRobotFloatKey } from "@/lib/companion/emotion";

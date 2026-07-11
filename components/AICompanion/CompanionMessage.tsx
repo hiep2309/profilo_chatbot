@@ -5,17 +5,20 @@ import { motion } from "framer-motion";
 import { Copy, Check, RefreshCw, User, Wrench } from "lucide-react";
 import type { UIMessage } from "ai";
 import { isToolUIPart, getToolName } from "ai";
-import MarkdownRenderer from "@/components/AIChat/MarkdownRenderer";
-import ThinkingWave from "./ThinkingWave";
-import TypingDots from "./TypingDots";
-import StreamingCursor from "./StreamingCursor";
+import {
+  MessageBubble,
+  MarkdownBody,
+  ThinkingIndicator,
+} from "@/features/companion/components/chat";
 import MessageAvatar from "./MessageAvatar";
+import StreamingCursor from "./StreamingCursor";
 import { getMessageText, extractSources } from "@/lib/message-utils";
 import { cn } from "@/lib/utils";
 
 interface CompanionMessageProps {
   message: UIMessage;
   isStreaming?: boolean;
+  isThinking?: boolean;
   onRegenerate?: () => void;
   showRegenerate?: boolean;
 }
@@ -28,6 +31,7 @@ function getMetadataSources(message: UIMessage): string[] {
 export default function CompanionMessage({
   message,
   isStreaming,
+  isThinking,
   onRegenerate,
   showRegenerate,
 }: CompanionMessageProps) {
@@ -38,7 +42,9 @@ export default function CompanionMessage({
   const metaSources = getMetadataSources(message);
   const sources = [...new Set([...metaSources, ...parsedSources])];
   const displayText = body || rawText;
-  const toolLabels = message.parts.filter(isToolUIPart).map((p) => getToolName(p));
+  const toolLabels = message.parts
+    .filter(isToolUIPart)
+    .map((p) => getToolName(p));
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(displayText);
@@ -46,67 +52,58 @@ export default function CompanionMessage({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (!isUser && !displayText && isStreaming && toolLabels.length === 0) {
+  if (!isUser && !displayText && (isStreaming || isThinking) && toolLabels.length === 0) {
     return (
-      <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3">
-        <div className="shrink-0">
+      <motion.div
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-end gap-3"
+      >
+        <div className="shrink-0 self-end pb-0.5">
           <MessageAvatar isStreaming />
         </div>
-        <div className="rounded-2xl rounded-tl-md border border-white/[0.06] bg-white/[0.04] px-4 py-3">
-          <ThinkingWave label="Streaming from OpenAI…" />
-        </div>
+        <ThinkingIndicator label="Thinking" />
       </motion.div>
     );
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-      className={cn("flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}
-    >
-      <div className="shrink-0">
+    <div className={cn("flex gap-3", isUser ? "flex-row-reverse" : "flex-row")}>
+      <div className="shrink-0 self-end pb-0.5">
         {isUser ? (
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600/20 text-blue-300">
-            <User className="h-4 w-4" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--chat-user-bg)_12%,transparent)] text-[var(--chat-text)]">
+            <User className="h-3.5 w-3.5" />
           </div>
         ) : (
           <MessageAvatar isStreaming={isStreaming} />
         )}
       </div>
 
-      <div className={cn("flex max-w-[min(82%,20rem)] flex-col gap-1.5 sm:max-w-[82%]", isUser ? "items-end" : "items-start")}>
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 flex-col gap-1.5",
+          isUser ? "items-end" : "items-start"
+        )}
+      >
         {displayText && (
-          <div
-            className={cn(
-              "rounded-2xl px-4 py-3 text-sm leading-relaxed",
-              isUser
-                ? "rounded-tr-md bg-blue-600 text-white shadow-lg shadow-blue-600/20"
-                : "rounded-tl-md border border-white/[0.06] bg-white/[0.04] text-slate-100"
-            )}
-          >
+          <MessageBubble role={isUser ? "user" : "assistant"}>
             {isUser ? (
               <p className="whitespace-pre-wrap">{displayText}</p>
             ) : (
-              <div className="companion-markdown [&_a]:text-blue-300 [&_code]:bg-black/30 [&_pre]:bg-black/40">
-                <MarkdownRenderer content={displayText} variant="companion" />
+              <>
+                <MarkdownBody content={displayText} streaming={isStreaming} />
                 {isStreaming && <StreamingCursor />}
-              </div>
+              </>
             )}
-          </div>
-        )}
-
-        {!isUser && isStreaming && displayText && (
-          <TypingDots className="px-1" />
+          </MessageBubble>
         )}
 
         {!isUser && toolLabels.length > 0 && (
-          <div className="flex flex-wrap gap-1 px-1">
+          <div className="flex flex-wrap gap-1.5 px-1">
             {toolLabels.map((t) => (
               <span
                 key={t}
-                className="inline-flex items-center gap-1 rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-slate-500"
+                className="inline-flex items-center gap-1 rounded-full border border-[var(--chat-border)] bg-[var(--chat-elevated)] px-2 py-0.5 text-[10px] text-[var(--chat-muted)]"
               >
                 <Wrench className="h-3 w-3" />
                 {t.replace(/_/g, " ")}
@@ -116,11 +113,11 @@ export default function CompanionMessage({
         )}
 
         {!isUser && !isStreaming && displayText && (
-          <div className="flex items-center gap-1 px-1">
+          <div className="flex items-center gap-0.5 px-0.5">
             <button
               type="button"
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] text-slate-500 hover:bg-white/5 hover:text-slate-300"
+              onClick={() => void handleCopy()}
+              className="chat-action-btn"
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               {copied ? "Copied" : "Copy"}
@@ -129,19 +126,22 @@ export default function CompanionMessage({
               <button
                 type="button"
                 onClick={onRegenerate}
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] text-slate-500 hover:bg-white/5 hover:text-slate-300"
+                className="chat-action-btn"
+                aria-label="Regenerate"
               >
                 <RefreshCw className="h-3 w-3" />
-                Retry
+                Regenerate
               </button>
             )}
           </div>
         )}
 
         {!isUser && sources.length > 0 && !isStreaming && (
-          <p className="px-1 text-[10px] text-slate-600">Sources: {sources.join(", ")}</p>
+          <p className="px-1 text-[10px] text-[var(--chat-muted)] opacity-70">
+            Sources: {sources.join(", ")}
+          </p>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

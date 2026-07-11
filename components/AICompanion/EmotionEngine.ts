@@ -1,205 +1,22 @@
-import type { EmotionType } from "@/types/companion";
+/**
+ * @deprecated Import from `@/lib/companion/emotion` instead.
+ * Kept as a thin re-export so existing imports keep working.
+ */
+export {
+  EmotionEngine,
+  getEmotion,
+  getEmotionVisuals,
+  pickReaction,
+  getRobotFloatKey,
+  EMOTION_CATALOG,
+  CORE_EMOTIONS,
+} from "@/lib/companion/emotion";
 
-export interface EmotionVisuals {
-  eyeShape: "round" | "happy" | "angry" | "sad" | "wide" | "heart" | "star" | "closed" | "shy";
-  mouthShape: "smile" | "grin" | "flat" | "frown" | "open" | "o" | "pout" | "sleep";
-  eyebrowTilt: number;
-  glowColor: string;
-  blush: boolean;
-  tear: boolean;
-  sweat: boolean;
-  bodyTilt: number;
-  antennaPulse: boolean;
-  crossArms: boolean;
-}
-
-const EMOTION_MAP: Record<EmotionType, EmotionVisuals> = {
-  idle: {
-    eyeShape: "round",
-    mouthShape: "smile",
-    eyebrowTilt: 0,
-    glowColor: "#FF8A5C",
-    blush: true,
-    tear: false,
-    sweat: false,
-    bodyTilt: 0,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  happy: {
-    eyeShape: "happy",
-    mouthShape: "grin",
-    eyebrowTilt: -4,
-    glowColor: "#FF6B35",
-    blush: true,
-    tear: false,
-    sweat: false,
-    bodyTilt: 4,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  excited: {
-    eyeShape: "star",
-    mouthShape: "grin",
-    eyebrowTilt: -6,
-    glowColor: "#f59e0b",
-    blush: true,
-    tear: false,
-    sweat: false,
-    bodyTilt: 8,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  thinking: {
-    eyeShape: "round",
-    mouthShape: "flat",
-    eyebrowTilt: 6,
-    glowColor: "#8b5cf6",
-    blush: false,
-    tear: false,
-    sweat: false,
-    bodyTilt: -6,
-    antennaPulse: false,
-    crossArms: false,
-  },
-  curious: {
-    eyeShape: "wide",
-    mouthShape: "o",
-    eyebrowTilt: -2,
-    glowColor: "#06b6d4",
-    blush: false,
-    tear: false,
-    sweat: false,
-    bodyTilt: 10,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  embarrassed: {
-    eyeShape: "shy",
-    mouthShape: "pout",
-    eyebrowTilt: 4,
-    glowColor: "#ec4899",
-    blush: true,
-    tear: false,
-    sweat: true,
-    bodyTilt: -4,
-    antennaPulse: false,
-    crossArms: false,
-  },
-  sleepy: {
-    eyeShape: "closed",
-    mouthShape: "sleep",
-    eyebrowTilt: 0,
-    glowColor: "#6366f1",
-    blush: false,
-    tear: false,
-    sweat: false,
-    bodyTilt: -8,
-    antennaPulse: false,
-    crossArms: false,
-  },
-  angry: {
-    eyeShape: "angry",
-    mouthShape: "frown",
-    eyebrowTilt: 12,
-    glowColor: "#ef4444",
-    blush: true,
-    tear: false,
-    sweat: false,
-    bodyTilt: -10,
-    antennaPulse: false,
-    crossArms: true,
-  },
-  sad: {
-    eyeShape: "sad",
-    mouthShape: "pout",
-    eyebrowTilt: 8,
-    glowColor: "#64748b",
-    blush: false,
-    tear: true,
-    sweat: false,
-    bodyTilt: -6,
-    antennaPulse: false,
-    crossArms: false,
-  },
-  love: {
-    eyeShape: "heart",
-    mouthShape: "smile",
-    eyebrowTilt: -4,
-    glowColor: "#f472b6",
-    blush: true,
-    tear: false,
-    sweat: false,
-    bodyTilt: 6,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  surprised: {
-    eyeShape: "wide",
-    mouthShape: "o",
-    eyebrowTilt: -8,
-    glowColor: "#fbbf24",
-    blush: false,
-    tear: false,
-    sweat: true,
-    bodyTilt: 0,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  confused: {
-    eyeShape: "round",
-    mouthShape: "flat",
-    eyebrowTilt: 10,
-    glowColor: "#a78bfa",
-    blush: false,
-    tear: false,
-    sweat: true,
-    bodyTilt: 12,
-    antennaPulse: false,
-    crossArms: false,
-  },
-  proud: {
-    eyeShape: "happy",
-    mouthShape: "grin",
-    eyebrowTilt: -6,
-    glowColor: "#14b8a6",
-    blush: false,
-    tear: false,
-    sweat: false,
-    bodyTilt: 4,
-    antennaPulse: true,
-    crossArms: false,
-  },
-  shy: {
-    eyeShape: "shy",
-    mouthShape: "smile",
-    eyebrowTilt: 6,
-    glowColor: "#fb7185",
-    blush: true,
-    tear: false,
-    sweat: false,
-    bodyTilt: -8,
-    antennaPulse: false,
-    crossArms: false,
-  },
-  frozen: {
-    eyeShape: "wide",
-    mouthShape: "o",
-    eyebrowTilt: 0,
-    glowColor: "#67e8f9",
-    blush: false,
-    tear: false,
-    sweat: false,
-    bodyTilt: 0,
-    antennaPulse: false,
-    crossArms: false,
-  },
-};
-
-export function getEmotionVisuals(emotion: EmotionType): EmotionVisuals {
-  return EMOTION_MAP[emotion] ?? EMOTION_MAP.idle;
-}
-
-export function pickReaction(reactions: string[]): string {
-  return reactions[Math.floor(Math.random() * reactions.length)];
-}
+export type {
+  EmotionVisuals,
+  EmotionDefinition,
+  EmotionGlow,
+  EmotionSpeechBubble,
+  EyeShape,
+  MouthShape,
+} from "@/lib/companion/emotion";

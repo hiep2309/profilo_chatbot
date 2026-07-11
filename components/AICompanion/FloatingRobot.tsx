@@ -21,7 +21,6 @@ import FriendshipCard from "./FriendshipCard";
 import { dockEntrance, springApple, springSnappy } from "@/components/AICompanion/Animations";
 import { useEmotionState, useEmotionActions } from "@/hooks/useEmotion";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
-import { playSound } from "@/components/AICompanion/Sounds";
 import type { InteractionId } from "@/types/companion";
 import { cn } from "@/lib/utils";
 
@@ -104,10 +103,9 @@ export default function FloatingRobot({ onOpenChat, onOpenMenu }: FloatingRobotP
 
   const runInteraction = useCallback(
     (id: InteractionId) => {
-      playSound("pop", soundMuted);
       triggerInteraction(id);
     },
-    [soundMuted, triggerInteraction]
+    [triggerInteraction]
   );
 
   const handlePointerMove = useCallback(
@@ -231,7 +229,7 @@ export default function FloatingRobot({ onOpenChat, onOpenMenu }: FloatingRobotP
           if (!isCompact) scheduleCloseMenu();
         }}
       >
-        <VoiceBubble text={voiceBubble} className="!mb-1" />
+        <VoiceBubble text={voiceBubble} emotion={emotion} className="!mb-1" />
 
         <div className={cn("relative z-20 flex justify-center", menuOpen && "-mb-6 sm:-mb-7")}>
           <motion.button

@@ -1,3 +1,6 @@
+import { EMOTION_CATALOG } from "@/lib/companion/emotion";
+import type { EmotionType } from "@/types/companion";
+
 /** Companion design tokens — inspired by premium dark AI UI, not pixel-copy */
 export const companionTokens = {
   bg: "#0a0e1a",
@@ -16,20 +19,7 @@ export const companionTokens = {
   radiusLg: "1.5rem",
 } as const;
 
-export const emotionLabels: Record<string, string> = {
-  idle: "Online",
-  happy: "Happy",
-  excited: "Excited",
-  thinking: "Thinking…",
-  curious: "Curious",
-  embarrassed: "Shy",
-  sleepy: "Sleepy",
-  angry: "Upset",
-  sad: "Sad",
-  love: "In love",
-  surprised: "Surprised",
-  confused: "Confused",
-  proud: "Proud",
-  shy: "Shy",
-  frozen: "Frozen",
-};
+/** Labels derived from Emotion Engine — no duplicated map */
+export const emotionLabels: Record<EmotionType, string> = Object.fromEntries(
+  Object.values(EMOTION_CATALOG).map((e) => [e.id, e.label])
+) as Record<EmotionType, string>;

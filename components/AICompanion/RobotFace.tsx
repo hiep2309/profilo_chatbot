@@ -2,16 +2,14 @@
 
 import { useId } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { getEmotionVisuals } from "@/components/AICompanion/EmotionEngine";
+import { getEmotionVisuals } from "@/lib/companion/emotion";
 import {
   robotFloatY,
   robotBreathe,
   robotHover,
-  glowPulse,
   blinkTransition,
   emotionBodySpring,
   springAppleBounce,
-  getRobotFloatKey,
 } from "@/components/AICompanion/Animations";
 import { useRobotLookSpring } from "@/hooks/useRobotMotion";
 import type { EmotionType } from "@/types/companion";
@@ -153,6 +151,19 @@ function Eye({
     );
   }
 
+  if (shape === "focus") {
+    return (
+      <motion.g
+        animate={{ scaleY: [1, 0.92, 1] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ellipse cx={cx} cy={EYE_Y} rx="11" ry="12" fill="#1A100C" />
+        <circle cx={cx + 3.5} cy={EYE_Y - 3.5} r="3.2" fill="white" opacity="0.95" />
+        <circle cx={cx} cy={EYE_Y + 1} r="2.2" fill={accent} opacity="0.55" />
+      </motion.g>
+    );
+  }
+
   /* Default: big glossy eyes like the reference */
   return (
     <g>
@@ -182,6 +193,7 @@ function Mouth({ shape }: { shape: string; accent: string }) {
     o: "M55 88 Q60 95 65 88 Q60 83 55 88",
     pout: "M54 92 Q60 88 66 92",
     sleep: "M54 92 Q60 95 66 92",
+    smirk: "M52 91 Q60 96 70 89",
   };
   const d = strokes[shape] ?? strokes.smile;
 
@@ -230,8 +242,9 @@ export default function RobotFace({
   const reduceMotion = useReducedMotion();
   const visuals = getEmotionVisuals(emotion);
   const dim = SIZES[size];
-  const floatKey = getRobotFloatKey(emotion);
+  const floatKey = visuals.floatKey;
   const { transform } = useRobotLookSpring(lookAt);
+  const glow = visuals.glow;
 
   const body = (
     <motion.svg
@@ -303,10 +316,20 @@ export default function RobotFace({
         fill="#4E342E"
       />
 
-      <Eye cx={LEFT_EYE_X} shape={visuals.eyeShape} blinking={isBlinking} accent={visuals.glowColor} />
-      <Eye cx={RIGHT_EYE_X} shape={visuals.eyeShape} blinking={isBlinking} accent={visuals.glowColor} />
+      <Eye
+        cx={LEFT_EYE_X}
+        shape={visuals.eyes.shape}
+        blinking={isBlinking}
+        accent={visuals.coreColor}
+      />
+      <Eye
+        cx={RIGHT_EYE_X}
+        shape={visuals.eyes.shape}
+        blinking={isBlinking}
+        accent={visuals.coreColor}
+      />
 
-      <Mouth shape={visuals.mouthShape} accent={visuals.glowColor} />
+      <Mouth shape={visuals.mouthShape} accent={visuals.coreColor} />
 
       {/* Soft circular blush — always on like reference */}
       <ellipse cx="32" cy="86" rx="8" ry="5" fill="#FDA4AF" opacity={visuals.blush ? 0.55 : 0.38} />
@@ -334,12 +357,12 @@ export default function RobotFace({
           💧
         </motion.text>
       )}
-      {emotion === "sleepy" && !reduceMotion && (
+      {visuals.showZzz && !reduceMotion && (
         <motion.text
           x="86"
           y="50"
           fontSize="12"
-          fill={visuals.glowColor}
+          fill={visuals.coreColor}
           animate={{ opacity: [0, 1, 0], x: [86, 100, 86] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
         >
@@ -359,10 +382,17 @@ export default function RobotFace({
     >
       {!reduceMotion && (
         <motion.div
-          className="pointer-events-none absolute inset-0 -m-5 rounded-full bg-orange-300/25 blur-2xl"
-          variants={glowPulse}
-          animate="idle"
-          initial="idle"
+          className="pointer-events-none absolute inset-0 -m-5 rounded-full blur-2xl"
+          style={{ backgroundColor: glow.color }}
+          animate={{
+            opacity: [glow.opacity * 0.7, glow.opacity, glow.opacity * 0.75],
+            scale: [1, glow.pulseScale, 1],
+          }}
+          transition={{
+            duration: glow.pulseDuration,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
           aria-hidden
         />
       )}

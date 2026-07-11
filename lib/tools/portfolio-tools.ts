@@ -1,97 +1,103 @@
-import { z } from "zod";
 import { tool } from "ai";
+import { z } from "zod";
 import { searchPortfolio } from "@/lib/rag/retriever";
+import {
+  openGithubTool,
+  openInstagramTool,
+  openLinkedinTool,
+  openContactPopupTool,
+  openPhonePopupTool,
+  downloadCvTool,
+  scrollToProjectsTool,
+  scrollToGalleryTool,
+  scrollToAboutTool,
+  scrollToContactTool,
+  scrollToSkillsTool,
+  openFacebookTool,
+  sendEmailTool,
+  navigateToSectionTool,
+} from "@/lib/tools/definitions/website-tools";
 
-/** Server-executed: RAG search over portfolio knowledge base */
+/** Server-executed: knowledge base search */
 export const searchPortfolioTool = tool({
   description:
-    "Search Hiệp's portfolio knowledge base. Use this when you need specific facts about education, projects, skills, experience, certificates, contact, gallery, or FAQ. Always prefer this over guessing.",
+    "Search Hiệp's portfolio knowledge base (about, skills, projects, education, experience, contact, gallery, faq, blog, certificates). Use when you need specific facts. Never guess.",
   inputSchema: z.object({
     query: z.string().describe("Search query in the user's language"),
-    topK: z.number().min(1).max(10).optional().describe("Number of results, default 5"),
+    topK: z
+      .number()
+      .min(1)
+      .max(10)
+      .optional()
+      .describe("Number of results, default 5"),
   }),
   execute: async ({ query, topK }) => searchPortfolio(query, topK ?? 5),
 });
 
-/** Client-executed tools — no execute function; handled via onToolCall */
-export const navigateToSectionTool = tool({
-  description: "Scroll the portfolio page to a section",
-  inputSchema: z.object({
-    section: z.enum([
-      "about",
-      "skills",
-      "projects",
-      "experience",
-      "education",
-      "contact",
-      "gallery",
-    ]),
-  }),
-});
-
-export const openContactModalTool = tool({
-  description: "Open the contact modal with email and social links",
-  inputSchema: z.object({}),
-});
-
-export const openInstagramModalTool = tool({
-  description: "Open Instagram contact popup",
-  inputSchema: z.object({}),
-});
-
-export const openPhoneModalTool = tool({
-  description: "Open phone contact popup",
-  inputSchema: z.object({}),
-});
-
-export const downloadCvTool = tool({
-  description: "Download Hiệp's CV/resume PDF",
-  inputSchema: z.object({}),
-});
-
-export const openGithubTool = tool({
-  description: "Open GitHub profile in a new tab",
-  inputSchema: z.object({}),
-});
-
-export const openLinkedinTool = tool({
-  description: "Open LinkedIn profile in a new tab",
-  inputSchema: z.object({}),
-});
-
-export const openFacebookTool = tool({
-  description: "Open Facebook profile in a new tab",
-  inputSchema: z.object({}),
-});
-
-export const sendEmailTool = tool({
-  description: "Open email client to contact Hiệp",
-  inputSchema: z.object({}),
-});
-
+/**
+ * All tools exposed to the model.
+ * Website control tools are client-executed via onToolCall.
+ */
 export const portfolioTools = {
   search_portfolio: searchPortfolioTool,
-  navigate_to_section: navigateToSectionTool,
-  open_contact_modal: openContactModalTool,
-  open_instagram_modal: openInstagramModalTool,
-  open_phone_modal: openPhoneModalTool,
-  download_cv: downloadCvTool,
+
+  // Required website controls
   open_github: openGithubTool,
+  open_instagram: openInstagramTool,
   open_linkedin: openLinkedinTool,
+  open_contact_popup: openContactPopupTool,
+  open_phone_popup: openPhonePopupTool,
+  download_cv: downloadCvTool,
+  scroll_to_projects: scrollToProjectsTool,
+  scroll_to_gallery: scrollToGalleryTool,
+  scroll_to_about: scrollToAboutTool,
+  scroll_to_contact: scrollToContactTool,
+  scroll_to_skills: scrollToSkillsTool,
+
+  // Extra controls
   open_facebook: openFacebookTool,
   send_email: sendEmailTool,
+  navigate_to_section: navigateToSectionTool,
+
+  // Back-compat aliases (same client handlers)
+  open_contact_modal: openContactPopupTool,
+  open_instagram_modal: openInstagramTool,
+  open_phone_modal: openPhonePopupTool,
 } as const;
 
 export type PortfolioToolName = keyof typeof portfolioTools;
 
+/** Tools that must run in the browser */
 export const clientToolNames: PortfolioToolName[] = [
+  "open_github",
+  "open_instagram",
+  "open_linkedin",
+  "open_contact_popup",
+  "open_phone_popup",
+  "download_cv",
+  "scroll_to_projects",
+  "scroll_to_gallery",
+  "scroll_to_about",
+  "scroll_to_contact",
+  "scroll_to_skills",
+  "open_facebook",
+  "send_email",
   "navigate_to_section",
   "open_contact_modal",
   "open_instagram_modal",
   "open_phone_modal",
-  "download_cv",
-  "open_github",
-  "open_linkedin",
-  "open_facebook",
-  "send_email",
 ];
+
+export {
+  openGithubTool,
+  openInstagramTool,
+  openLinkedinTool,
+  openContactPopupTool,
+  openPhonePopupTool,
+  downloadCvTool,
+  scrollToProjectsTool,
+  scrollToGalleryTool,
+  scrollToAboutTool,
+  scrollToContactTool,
+  scrollToSkillsTool,
+};

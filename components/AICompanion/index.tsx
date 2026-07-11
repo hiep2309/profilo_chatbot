@@ -7,12 +7,14 @@ import InteractionMenu from "./InteractionMenu";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
 import { useEmotionScheduler } from "@/hooks/useEmotion";
 import { useRobotMemoryInit } from "@/hooks/useRobotMemory";
+import { usePageMemory } from "@/hooks/usePageMemory";
 
 const ChatWindow = dynamic(() => import("./ChatWindow"), { ssr: false });
 
 export default function AICompanion() {
   useEmotionScheduler();
   useRobotMemoryInit();
+  usePageMemory();
 
   const isChatOpen = useCompanionStore((s) => s.isChatOpen);
   const menuOpen = useCompanionStore((s) => s.menuOpen);

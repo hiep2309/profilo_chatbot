@@ -1,24 +1,40 @@
 {
   "items": [
     {
+      "id": "who",
       "q": "Bạn là ai?",
       "a": "Tôi là Trần Xuân Hiệp (WooJiMin), sinh viên CS & English tại Mokwon University, định hướng Full-stack Developer kết hợp AI."
     },
     {
+      "id": "school",
       "q": "Bạn học ở đâu?",
       "a": "Mokwon University, Daejeon, Hàn Quốc — ngành Khoa học Máy tính & Tiếng Anh."
     },
     {
+      "id": "projects",
       "q": "Dự án nổi bật?",
       "a": "VN Insight (du lịch Việt Nam + AI), Thanh Nga Profilo, và portfolio cá nhân này."
     },
     {
+      "id": "certs",
       "q": "Chứng chỉ tiếng Anh?",
-      "a": "IELTS 6.0 (2020) và TOEIC 640 (2026)."
+      "a": "IELTS 6.0 (2020) và TOEIC 640 (2026). Chi tiết trong certificates.json."
     },
     {
+      "id": "contact",
       "q": "Liên hệ?",
-      "a": "Email lavahiep@gmail.com hoặc Facebook facebook.com/GhostDider."
+      "a": "Email lavahiep@gmail.com, Facebook facebook.com/GhostDider, hoặc GitHub github.com/hiep2309."
+    },
+    {
+      "id": "cv",
+      "q": "Làm sao tải CV?",
+      "a": "CV có tại /cv.pdf trên portfolio. Có thể dùng nút Download CV hoặc nhờ AI Assistant tải giúp."
+    },
+    {
+      "id": "stack",
+      "q": "Công nghệ bạn dùng?",
+      "a": "Python, JavaScript/TypeScript, React, Next.js, Node.js, Git, Vercel, Docker, và các công cụ AI như Gemini, Cursor, ChatGPT."
     }
-  ]
+  ],
+  "keywords": ["faq", "câu hỏi", "hỏi đáp"]
 }

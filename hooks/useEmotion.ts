@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
+import { EmotionEngine } from "@/lib/companion/emotion";
 import type { EmotionType } from "@/types/companion";
 
 export function useEmotionState() {
@@ -9,7 +10,19 @@ export function useEmotionState() {
   const isBlinking = useCompanionStore((s) => s.isBlinking);
   const isWaving = useCompanionStore((s) => s.isWaving);
   const lookAt = useCompanionStore((s) => s.lookAt);
-  return { emotion, isBlinking, isWaving, lookAt };
+  const definition = EmotionEngine.get(emotion);
+  const visuals = EmotionEngine.visuals(emotion);
+
+  return {
+    emotion,
+    isBlinking,
+    isWaving,
+    lookAt,
+    definition,
+    visuals,
+    coreColor: definition.coreColor,
+    label: definition.label,
+  };
 }
 
 export function useEmotionActions() {
@@ -17,16 +30,59 @@ export function useEmotionActions() {
   const setBlinking = useCompanionStore((s) => s.setBlinking);
   const setLookAt = useCompanionStore((s) => s.setLookAt);
   const resetToIdle = useCompanionStore((s) => s.resetToIdle);
+  const showVoiceBubble = useCompanionStore((s) => s.showVoiceBubble);
 
   const setThinking = useCallback(() => setEmotion("thinking"), [setEmotion]);
+  const setTyping = useCallback(() => setEmotion("typing"), [setEmotion]);
   const setHappy = useCallback(() => setEmotion("happy"), [setEmotion]);
+  const setExcited = useCallback(() => setEmotion("excited"), [setEmotion]);
+  const setLove = useCallback(() => setEmotion("love"), [setEmotion]);
+  const setConfused = useCallback(() => setEmotion("confused"), [setEmotion]);
+  const setAngry = useCallback(() => setEmotion("angry"), [setEmotion]);
+  const setSleepy = useCallback(() => setEmotion("sleepy"), [setEmotion]);
+  const setProud = useCallback(() => setEmotion("proud"), [setEmotion]);
+  const setEmbarrassed = useCallback(
+    () => setEmotion("embarrassed"),
+    [setEmotion]
+  );
+
+  const express = useCallback(
+    (emotion: EmotionType, withPhrase = false) => {
+      setEmotion(emotion);
+      if (withPhrase) {
+        showVoiceBubble(EmotionEngine.pickPhrase(emotion));
+      }
+    },
+    [setEmotion, showVoiceBubble]
+  );
+
+  const syncFromChat = useCallback(
+    (status: {
+      isThinking?: boolean;
+      isStreaming?: boolean;
+      hasMessages?: boolean;
+    }) => {
+      setEmotion(EmotionEngine.fromChatStatus(status));
+    },
+    [setEmotion]
+  );
 
   return {
     setEmotion: (e: EmotionType) => setEmotion(e),
     setBlinking,
     setLookAt,
     setThinking,
+    setTyping,
     setHappy,
+    setExcited,
+    setLove,
+    setConfused,
+    setAngry,
+    setSleepy,
+    setProud,
+    setEmbarrassed,
+    express,
+    syncFromChat,
     resetToIdle,
   };
 }

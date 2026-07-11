@@ -4,14 +4,14 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { EmotionType, InteractionId, RobotMemory } from "@/types/companion";
 import { INTERACTIONS_CONFIG } from "@/components/AICompanion/Animations";
-import { pickReaction } from "@/components/AICompanion/EmotionEngine";
+import { pickReaction } from "@/lib/companion/emotion";
 import {
   clampFriendship,
   FRIENDSHIP_DEFAULT,
-  getFriendshipMood,
 } from "@/components/AICompanion/FriendshipSystem";
 import { recordInteraction, DEFAULT_MEMORY } from "@/components/AICompanion/Memory";
-import { playSound, haptic } from "@/components/AICompanion/Sounds";
+import { playSound, hapticForSound } from "@/components/AICompanion/Sounds";
+import { getMemoryChatContext, useMemoryStore } from "@/hooks/useMemoryStore";
 
 interface CompanionState {
   emotion: EmotionType;
@@ -122,7 +122,7 @@ export const useCompanionStore = create<CompanionState>()(
         if ("disabledWhen" in config && config.disabledWhen === "frozen" && state.isFrozen) return;
 
         playSound(config.sound, state.soundMuted);
-        haptic(id === "slap" ? [20, 40, 20] : 12);
+        hapticForSound(config.sound);
 
         const reaction = pickReaction([...config.reactions]);
         state.showVoiceBubble(reaction, config.durationMs);
@@ -181,6 +181,9 @@ export const useCompanionStore = create<CompanionState>()(
           menuOpen: false,
         });
 
+        // Keep unified conversation memory in sync (local; cloud-ready)
+        useMemoryStore.getState().setFriendship(friendship);
+
         if (emotionTimer) clearTimeout(emotionTimer);
         emotionTimer = setTimeout(() => get().resetToIdle(), config.durationMs);
       },
@@ -199,12 +202,26 @@ export const useCompanionStore = create<CompanionState>()(
 
 export function getCompanionContext() {
   const s = useCompanionStore.getState();
-  return {
-    friendship: s.friendship,
-    mood: getFriendshipMood(s.friendship),
+  const memory = getMemoryChatContext({
     emotion: s.emotion,
-    userName: s.memory.userName,
-    favoriteLanguage: s.memory.favoriteLanguage,
+    isIgnoring: s.isIgnoring,
+    isSleeping: s.isSleeping,
+  });
+
+  return {
+    friendship: memory.friendship,
+    mood: memory.mood,
+    emotion: s.emotion,
+    userName: memory.userName ?? s.memory.userName,
+    favoriteLanguage:
+      memory.preferredLanguage ?? s.memory.favoriteLanguage,
+    preferredLanguage:
+      memory.preferredLanguage ?? s.memory.favoriteLanguage,
+    currentPage: memory.currentPage,
+    conversationSummary: memory.conversationSummary,
+    recentTopics: memory.recentTopics,
+    lastUserMessage: memory.lastUserMessage,
+    messageCount: memory.messageCount,
     isIgnoring: s.isIgnoring,
     isSleeping: s.isSleeping,
   };

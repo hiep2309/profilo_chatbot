@@ -19,12 +19,19 @@
       { "name": "Git", "level": "Proficient" },
       { "name": "Vercel", "level": "Intermediate" },
       { "name": "Docker", "level": "Intermediate" },
-      { "name": "VS Code", "level": "Proficient" }
+      { "name": "VS Code", "level": "Proficient" },
+      { "name": "Linux", "level": "Familiar" }
     ]
   },
   "ai": {
     "core": ["Prompt Engineering", "LLM Workflows", "AI Automation", "RAG"],
-    "tools": ["ChatGPT", "Cursor", "Claude", "GitHub Copilot", "Vercel AI SDK"],
-    "useCases": ["Code generation", "Content creation", "Portfolio assistants", "Workflow automation"]
-  }
+    "tools": ["ChatGPT", "Cursor", "Claude", "GitHub Copilot", "Google Gemini", "Vercel AI SDK"],
+    "useCases": [
+      "Code generation",
+      "Content creation",
+      "Portfolio assistants",
+      "Workflow automation"
+    ]
+  },
+  "keywords": ["skills", "tech", "stack", "python", "react", "nextjs", "ai", "kỹ năng"]
 }

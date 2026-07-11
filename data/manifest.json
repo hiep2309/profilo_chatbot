@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "description": "Portfolio knowledge base — chatbot may answer ONLY from these sources.",
+  "sources": [
+    "about.json",
+    "skills.json",
+    "projects.json",
+    "education.json",
+    "experience.json",
+    "contact.json",
+    "gallery.json",
+    "faq.json",
+    "blog.json",
+    "certificates.json"
+  ],
+  "policy": {
+    "answerOnlyFromSources": true,
+    "allowInvention": false,
+    "missingDataReply": "I don't have that detail in Hiệp's portfolio yet. I can share related projects, skills, or contact info instead."
+  },
+  "rag": {
+    "mode": "keyword",
+    "vectorStore": null,
+    "notes": "Keyword retrieval only. Vector DB / embeddings reserved for a future upgrade."
+  }
+}

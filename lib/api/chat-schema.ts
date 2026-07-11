@@ -11,6 +11,12 @@ const companionSchema = z
     emotion: z.string().max(32).optional(),
     userName: z.string().max(64).nullable().optional(),
     favoriteLanguage: z.string().max(8).nullable().optional(),
+    preferredLanguage: z.string().max(8).nullable().optional(),
+    currentPage: z.string().max(32).optional(),
+    conversationSummary: z.string().max(800).nullable().optional(),
+    recentTopics: z.array(z.string().max(64)).max(12).optional(),
+    lastUserMessage: z.string().max(200).nullable().optional(),
+    messageCount: z.number().min(0).max(500).optional(),
     isIgnoring: z.boolean().optional(),
     isSleeping: z.boolean().optional(),
   })

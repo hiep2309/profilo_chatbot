@@ -4,5 +4,7 @@
   "linkedin": "https://linkedin.com/in/yourprofile",
   "github": "https://github.com/hiep2309",
   "phone": null,
-  "instagram": null
+  "instagram": null,
+  "preferred": ["email", "facebook", "github"],
+  "keywords": ["contact", "email", "github", "linkedin", "facebook", "liên hệ"]
 }

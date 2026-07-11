@@ -3,26 +3,34 @@
     {
       "id": "vn-insight",
       "title": "VN Insight — Du lịch Việt Nam",
-      "description": "Nền tảng khám phá du lịch Việt Nam: điểm đến, tour, cẩm nang, bản đồ GPS, thời tiết. AI Trip Planner & AI Food Explorer.",
+      "description": "Nền tảng khám phá du lịch Việt Nam: điểm đến, tour, cẩm nang, bản đồ GPS, thời tiết. Tích hợp AI Trip Planner và AI Food Explorer.",
       "tech": ["Next.js", "AI", "Vercel", "Maps"],
       "url": "https://vninsight.vercel.app/vi",
-      "highlights": ["Đa ngôn ngữ vi/en", "AI ước tính lộ trình", "Tour cộng đồng"]
+      "image": "/projects/vn-insight.png",
+      "highlights": [
+        "Đa ngôn ngữ vi/en",
+        "AI ước tính lộ trình từ vị trí người dùng",
+        "Tour & bài viết do cộng đồng chia sẻ"
+      ]
     },
     {
       "id": "thanh-nga-profilo",
       "title": "Thanh Nga Profilo",
-      "description": "Website portfolio cá nhân — thiết kế hiện đại, responsive, deploy Vercel.",
+      "description": "Website portfolio cá nhân cho Thanh Nga — thiết kế hiện đại, responsive, tối ưu trải nghiệm người dùng. Deploy production trên Vercel.",
       "tech": ["Next.js", "React", "Vercel"],
       "url": "https://thanhnga-profilo.vercel.app",
-      "highlights": ["Mobile-first", "Freelance project"]
+      "image": "/projects/thanh-nga-profilo.png",
+      "highlights": ["Mobile-first", "Freelance / cộng tác thực tế", "Deploy Vercel"]
     },
     {
       "id": "hiep-portfolio",
-      "title": "Hiệp Portfolio",
-      "description": "Portfolio cá nhân với AI Assistant, dark mode, animations, responsive.",
-      "tech": ["Next.js", "TypeScript", "OpenAI", "Framer Motion"],
+      "title": "Trần Xuân Hiệp Portfolio",
+      "description": "Website portfolio cá nhân — responsive, dark mode, scroll animation và AI companion chatbot trả lời về bản thân từ knowledge base.",
+      "tech": ["Next.js", "TypeScript", "Google Gemini", "Framer Motion"],
       "url": "#",
-      "highlights": ["AI Assistant tích hợp", "Premium UX"]
+      "image": "/projects/profilo.png",
+      "highlights": ["AI Assistant tích hợp", "Dark/light mode", "100% responsive"]
     }
-  ]
+  ],
+  "keywords": ["projects", "portfolio", "vn insight", "thanh nga", "dự án"]
 }

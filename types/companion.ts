@@ -1,17 +1,18 @@
 export type EmotionType =
   | "idle"
+  | "thinking"
+  | "typing"
   | "happy"
   | "excited"
-  | "thinking"
-  | "curious"
-  | "embarrassed"
-  | "sleepy"
-  | "angry"
-  | "sad"
   | "love"
-  | "surprised"
   | "confused"
+  | "angry"
+  | "sleepy"
   | "proud"
+  | "embarrassed"
+  | "curious"
+  | "sad"
+  | "surprised"
   | "shy"
   | "frozen";
 
@@ -31,7 +32,27 @@ export type InteractionId =
 
 export type FriendshipMood = "cold" | "neutral" | "friendly" | "bestie";
 
-export type SoundId = "pop" | "click" | "giggle" | "boing" | "sparkle" | "bonk" | "snore" | "slurp" | "chime";
+export type SoundId =
+  | "pop"
+  | "click"
+  | "giggle"
+  | "laugh"
+  | "boing"
+  | "clap"
+  | "handshake"
+  | "sparkle"
+  | "gift"
+  | "bonk"
+  | "snore"
+  | "yawn"
+  | "slurp"
+  | "munch"
+  | "sip"
+  | "chime"
+  | "purr"
+  | "freeze"
+  | "warm"
+  | "wake";
 
 export interface InteractionDef {
   id: InteractionId;
@@ -63,6 +84,12 @@ export interface CompanionContext {
   emotion: EmotionType;
   userName: string | null;
   favoriteLanguage: string | null;
+  preferredLanguage?: string | null;
+  currentPage?: string;
+  conversationSummary?: string | null;
+  recentTopics?: string[];
+  lastUserMessage?: string | null;
+  messageCount?: number;
   isIgnoring: boolean;
   isSleeping: boolean;
 }

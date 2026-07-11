@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { INTERACTIONS_CONFIG, springSnappy } from "@/components/AICompanion/Animations";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
-import { playSound } from "@/components/AICompanion/Sounds";
 import { Button } from "@/components/ui/button";
 import type { InteractionId } from "@/types/companion";
 import { cn } from "@/lib/utils";
@@ -18,10 +17,8 @@ export default function InteractionMenu({ open, onClose }: InteractionMenuProps)
   const triggerInteraction = useCompanionStore((s) => s.triggerInteraction);
   const isSleeping = useCompanionStore((s) => s.isSleeping);
   const isFrozen = useCompanionStore((s) => s.isFrozen);
-  const soundMuted = useCompanionStore((s) => s.soundMuted);
 
   const handleSelect = (id: InteractionId) => {
-    playSound("pop", soundMuted);
     triggerInteraction(id);
     onClose();
   };
@@ -42,7 +39,7 @@ export default function InteractionMenu({ open, onClose }: InteractionMenuProps)
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[350] bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[460] bg-black/40 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -53,7 +50,7 @@ export default function InteractionMenu({ open, onClose }: InteractionMenuProps)
             role="dialog"
             aria-label="Thêm tương tác"
             className={cn(
-              "companion-root companion-dock-menu fixed z-[360] overflow-hidden",
+              "companion-root companion-dock-menu fixed z-[470] overflow-hidden",
               "border border-[var(--border)]",
               "bg-[color-mix(in_srgb,var(--bg-card)_94%,transparent)]",
               "shadow-[var(--shadow-lg)] backdrop-blur-2xl",
