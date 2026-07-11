@@ -9,10 +9,8 @@ import MarkdownRenderer from "@/components/AIChat/MarkdownRenderer";
 import ThinkingWave from "./ThinkingWave";
 import TypingDots from "./TypingDots";
 import StreamingCursor from "./StreamingCursor";
-import RobotFace from "./RobotFace";
-import { getMessageText } from "@/lib/message-utils";
-import { extractSources } from "@/lib/actions";
-import { useEmotion } from "@/hooks/useEmotion";
+import MessageAvatar from "./MessageAvatar";
+import { getMessageText, extractSources } from "@/lib/message-utils";
 import { cn } from "@/lib/utils";
 
 interface CompanionMessageProps {
@@ -34,7 +32,6 @@ export default function CompanionMessage({
   showRegenerate,
 }: CompanionMessageProps) {
   const [copied, setCopied] = useState(false);
-  const { emotion, isBlinking } = useEmotion();
   const isUser = message.role === "user";
   const rawText = getMessageText(message);
   const { body, sources: parsedSources } = extractSources(rawText);
@@ -53,7 +50,7 @@ export default function CompanionMessage({
     return (
       <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3">
         <div className="shrink-0">
-          <RobotFace emotion="thinking" isBlinking={isBlinking} size="sm" />
+          <MessageAvatar isStreaming />
         </div>
         <div className="rounded-2xl rounded-tl-md border border-white/[0.06] bg-white/[0.04] px-4 py-3">
           <ThinkingWave label="Streaming from OpenAI…" />
@@ -75,11 +72,11 @@ export default function CompanionMessage({
             <User className="h-4 w-4" />
           </div>
         ) : (
-          <RobotFace emotion={isStreaming ? "thinking" : emotion} isBlinking={isBlinking} size="sm" />
+          <MessageAvatar isStreaming={isStreaming} />
         )}
       </div>
 
-      <div className={cn("flex max-w-[82%] flex-col gap-1.5", isUser ? "items-end" : "items-start")}>
+      <div className={cn("flex max-w-[min(82%,20rem)] flex-col gap-1.5 sm:max-w-[82%]", isUser ? "items-end" : "items-start")}>
         {displayText && (
           <div
             className={cn(

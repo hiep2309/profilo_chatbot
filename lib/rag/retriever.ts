@@ -75,8 +75,13 @@ export async function retrieveContext(
   const top = scored.slice(0, topK);
 
   if (top.length === 0) {
-    const fallback = index.chunks.slice(0, 3).map((c) => ({ ...c, score: 0 }));
-    return formatResult(fallback);
+    const fallback = index.chunks
+      .filter((c) => ["profile", "contact", "overview"].includes(c.section))
+      .slice(0, 3)
+      .map((c) => ({ ...c, score: 0 }));
+    if (fallback.length > 0) return formatResult(fallback);
+    const first = index.chunks.slice(0, 3).map((c) => ({ ...c, score: 0 }));
+    return formatResult(first);
   }
 
   return formatResult(top);

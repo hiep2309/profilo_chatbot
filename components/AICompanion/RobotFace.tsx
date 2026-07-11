@@ -8,7 +8,6 @@ import {
   robotBreathe,
   robotHover,
   glowPulse,
-  platformPulse,
   blinkTransition,
   emotionBodySpring,
   springAppleBounce,
@@ -28,26 +27,30 @@ interface RobotFaceProps {
   interactive?: boolean;
 }
 
-const SIZES = { sm: 80, md: 120, lg: 160 };
+/** Soft peach bun mascot — matches portfolio companion look */
+const SIZES = { sm: 72, md: 108, lg: 148 };
+const EYE_Y = 72;
+const LEFT_EYE_X = 44;
+const RIGHT_EYE_X = 76;
 
 function Eye({
   cx,
   shape,
   blinking,
-  glow,
+  accent,
 }: {
   cx: number;
   shape: string;
   blinking: boolean;
-  glow: string;
+  accent: string;
 }) {
   const closed = blinking || shape === "closed";
 
   if (closed) {
     return (
       <motion.path
-        d={`M${cx - 10} 52 Q${cx} 56 ${cx + 10} 52`}
-        stroke={glow}
+        d={`M${cx - 10} ${EYE_Y} Q${cx} ${EYE_Y + 4} ${cx + 10} ${EYE_Y}`}
+        stroke="#2A1810"
         strokeWidth="3"
         fill="none"
         strokeLinecap="round"
@@ -61,13 +64,13 @@ function Eye({
   if (shape === "heart") {
     return (
       <motion.g
-        transform={`translate(${cx - 12}, 38)`}
+        transform={`translate(${cx - 11}, ${EYE_Y - 12})`}
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
       >
         <path
           d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-          fill={glow}
+          fill={accent}
           transform="scale(0.55)"
         />
       </motion.g>
@@ -77,11 +80,11 @@ function Eye({
   if (shape === "star") {
     return (
       <motion.text
-        x={cx - 8}
-        y={56}
+        x={cx - 7}
+        y={EYE_Y + 5}
         fontSize="18"
-        fill={glow}
-        animate={{ scale: [1, 1.2, 1], opacity: [0.8, 1, 0.8] }}
+        fill={accent}
+        animate={{ scale: [1, 1.15, 1] }}
         transition={{ duration: 0.8, repeat: Infinity }}
       >
         ✦
@@ -92,8 +95,14 @@ function Eye({
   if (shape === "angry") {
     return (
       <>
-        <motion.ellipse cx={cx} cy={50} rx="9" ry="10" fill={glow} layout transition={blinkTransition} />
-        <path d={`M${cx - 14} 42 L${cx - 4} 46`} stroke={glow} strokeWidth="2.5" strokeLinecap="round" />
+        <ellipse cx={cx} cy={EYE_Y} rx="11" ry="13" fill="#1A100C" />
+        <circle cx={cx + 3.5} cy={EYE_Y - 4} r="3.5" fill="white" opacity="0.9" />
+        <path
+          d={`M${cx - 14} ${EYE_Y - 14} L${cx - 2} ${EYE_Y - 9}`}
+          stroke="#2A1810"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
       </>
     );
   }
@@ -101,32 +110,34 @@ function Eye({
   if (shape === "sad") {
     return (
       <>
-        <motion.ellipse cx={cx} cy={50} rx="9" ry="10" fill={glow} />
-        <path d={`M${cx - 14} 46 L${cx - 4} 42`} stroke={glow} strokeWidth="2.5" strokeLinecap="round" />
+        <ellipse cx={cx} cy={EYE_Y} rx="11" ry="13" fill="#1A100C" />
+        <circle cx={cx + 3.5} cy={EYE_Y - 4} r="3.5" fill="white" opacity="0.9" />
+        <path
+          d={`M${cx - 14} ${EYE_Y - 9} L${cx - 2} ${EYE_Y - 14}`}
+          stroke="#2A1810"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
       </>
     );
   }
 
   if (shape === "wide") {
     return (
-      <motion.ellipse
-        cx={cx}
-        cy={50}
-        rx="11"
-        ry="13"
-        fill={glow}
-        animate={{ scaleY: [1, 1.06, 1] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      />
+      <motion.g animate={{ scaleY: [1, 1.06, 1] }} transition={{ duration: 2, repeat: Infinity }}>
+        <ellipse cx={cx} cy={EYE_Y} rx="13" ry="15" fill="#1A100C" />
+        <circle cx={cx + 4} cy={EYE_Y - 5} r="4.5" fill="white" opacity="0.95" />
+        <circle cx={cx - 3} cy={EYE_Y + 5} r="2" fill="white" opacity="0.35" />
+      </motion.g>
     );
   }
 
   if (shape === "happy") {
     return (
-      <motion.path
-        d={`M${cx - 10} 50 Q${cx} 44 ${cx + 10} 50`}
-        stroke={glow}
-        strokeWidth="4"
+      <path
+        d={`M${cx - 11} ${EYE_Y + 1} Q${cx} ${EYE_Y - 9} ${cx + 11} ${EYE_Y + 1}`}
+        stroke="#2A1810"
+        strokeWidth="3.5"
         fill="none"
         strokeLinecap="round"
       />
@@ -136,50 +147,72 @@ function Eye({
   if (shape === "shy") {
     return (
       <>
-        <motion.ellipse cx={cx} cy={50} rx="8" ry="9" fill={glow} opacity={0.85} />
-        <ellipse cx={cx + (cx < 60 ? 14 : -14)} cy={58} rx="6" ry="3" fill="#f472b6" opacity={0.5} />
+        <ellipse cx={cx} cy={EYE_Y} rx="10" ry="12" fill="#1A100C" opacity={0.9} />
+        <circle cx={cx + 3} cy={EYE_Y - 3} r="3" fill="white" opacity="0.85" />
       </>
     );
   }
 
+  /* Default: big glossy eyes like the reference */
   return (
-    <motion.ellipse
-      cx={cx}
-      cy={50}
-      rx="9"
-      ry="11"
-      fill={glow}
-      animate={{ scaleY: blinking ? 0.12 : 1 }}
-      style={{ transformOrigin: `${cx}px 50px` }}
-      transition={blinkTransition}
-    />
+    <g>
+      <motion.ellipse
+        cx={cx}
+        cy={EYE_Y}
+        rx="11.5"
+        ry="13.5"
+        fill="#1A100C"
+        animate={{ scaleY: blinking ? 0.08 : 1 }}
+        style={{ transformOrigin: `${cx}px ${EYE_Y}px` }}
+        transition={blinkTransition}
+      />
+      <circle cx={cx + 4} cy={EYE_Y - 4.5} r="4.2" fill="white" opacity="0.95" />
+      <circle cx={cx - 3} cy={EYE_Y + 4} r="2" fill="white" opacity="0.3" />
+    </g>
   );
 }
 
-function Mouth({ shape, glow }: { shape: string; glow: string }) {
-  const paths: Record<string, string> = {
-    smile: "M44 68 Q60 78 76 68",
-    grin: "M42 66 Q60 82 78 66",
-    flat: "M46 72 L74 72",
-    frown: "M46 76 Q60 66 74 76",
-    open: "M50 68 Q60 80 70 68 Q60 74 50 68",
-    o: "M54 68 Q60 76 66 68 Q60 62 54 68",
-    pout: "M52 72 Q60 68 68 72",
-    sleep: "M52 72 Q60 76 68 72",
+function Mouth({ shape }: { shape: string; accent: string }) {
+  const strokes: Record<string, string> = {
+    smile: "M50 90 Q60 97 70 90",
+    grin: "M48 88 Q60 100 72 88",
+    flat: "M52 92 L68 92",
+    frown: "M52 96 Q60 88 68 96",
+    open: "M52 88 Q60 98 68 88",
+    o: "M55 88 Q60 95 65 88 Q60 83 55 88",
+    pout: "M54 92 Q60 88 66 92",
+    sleep: "M54 92 Q60 95 66 92",
   };
-  const d = paths[shape] ?? paths.smile;
+  const d = strokes[shape] ?? strokes.smile;
+
+  if (shape === "open" || shape === "o") {
+    return (
+      <motion.ellipse
+        key={shape}
+        cx="60"
+        cy="92"
+        rx="7"
+        ry="5"
+        fill="#FF8FAB"
+        initial={{ opacity: 0.7, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={emotionBodySpring}
+      />
+    );
+  }
+
   return (
     <motion.path
       key={shape}
       d={d}
-      stroke={glow}
-      strokeWidth="3"
+      stroke="#C45C26"
+      strokeWidth="2.5"
       fill="none"
       strokeLinecap="round"
-      initial={{ opacity: 0.6, scale: 0.95 }}
+      initial={{ opacity: 0.7, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={emotionBodySpring}
-      style={{ transformOrigin: "60px 72px" }}
+      style={{ transformOrigin: "60px 92px" }}
     />
   );
 }
@@ -202,14 +235,14 @@ export default function RobotFace({
 
   const body = (
     <motion.svg
-      viewBox="0 0 120 140"
+      viewBox="0 0 120 128"
       width={dim}
-      height={dim + 20}
-      className="relative z-10"
+      height={dim}
+      className="relative z-10 drop-shadow-sm"
       style={{ transform, willChange: "transform" }}
       animate={{
         rotate: isWaving
-          ? [visuals.bodyTilt, visuals.bodyTilt - 8, visuals.bodyTilt + 8, visuals.bodyTilt]
+          ? [visuals.bodyTilt, visuals.bodyTilt - 5, visuals.bodyTilt + 5, visuals.bodyTilt]
           : visuals.bodyTilt,
       }}
       transition={
@@ -219,122 +252,83 @@ export default function RobotFace({
       }
     >
       <defs>
-        <radialGradient id={`body-${uid}`} cx="50%" cy="30%">
-          <stop offset="0%" stopColor="#f8fafc" />
-          <stop offset="100%" stopColor="#cbd5e1" />
+        <radialGradient id={`body-${uid}`} cx="42%" cy="32%">
+          <stop offset="0%" stopColor="#FFF8F0" />
+          <stop offset="45%" stopColor="#FFD9B0" />
+          <stop offset="100%" stopColor="#F5B87A" />
         </radialGradient>
-        <filter id={`glow-${uid}`}>
-          <feGaussianBlur stdDeviation="2.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <radialGradient id={`hair-${uid}`} cx="50%" cy="35%">
+          <stop offset="0%" stopColor="#5D4037" />
+          <stop offset="100%" stopColor="#3E2723" />
+        </radialGradient>
+        <radialGradient id={`arm-${uid}`} cx="40%" cy="30%">
+          <stop offset="0%" stopColor="#FFE8CC" />
+          <stop offset="100%" stopColor="#F5C48A" />
+        </radialGradient>
       </defs>
 
-      <motion.ellipse
-        cx="60"
-        cy="128"
-        rx="28"
-        ry="6"
-        fill={visuals.glowColor}
-        variants={reduceMotion ? undefined : platformPulse}
-        animate={reduceMotion ? false : "idle"}
-        initial="idle"
-        filter={`url(#glow-${uid})`}
-      />
+      {/* Soft peach body — egg / bun shape */}
+      <ellipse cx="60" cy="78" rx="40" ry="42" fill={`url(#body-${uid})`} />
 
-      <ellipse cx="60" cy="100" rx="26" ry="22" fill={`url(#body-${uid})`} stroke="#94a3b8" strokeWidth="1" />
-
+      {/* Tiny nub arms */}
       {visuals.crossArms ? (
         <>
-          <rect x="28" y="92" width="18" height="6" rx="3" fill="#e2e8f0" transform="rotate(-20 37 95)" />
-          <rect x="74" y="92" width="18" height="6" rx="3" fill="#e2e8f0" transform="rotate(20 83 95)" />
+          <ellipse cx="46" cy="98" rx="11" ry="7" fill={`url(#arm-${uid})`} transform="rotate(-28 46 98)" />
+          <ellipse cx="74" cy="98" rx="11" ry="7" fill={`url(#arm-${uid})`} transform="rotate(28 74 98)" />
         </>
       ) : (
         <>
           <motion.ellipse
-            cx={30}
-            cy={88}
-            rx="8"
-            ry="10"
-            fill="#e2e8f0"
+            cx={22}
+            cy={90}
+            rx="9"
+            ry="11"
+            fill={`url(#arm-${uid})`}
             animate={
               isWaving
-                ? { cx: [30, 22, 26, 22, 30], cy: [88, 76, 80, 76, 88] }
-                : { cx: 30, cy: 88 }
+                ? { cx: [22, 14, 18, 14, 22], cy: [90, 76, 80, 76, 90] }
+                : { cx: 22, cy: 90 }
             }
             transition={isWaving ? { duration: 0.5, repeat: 2, ...springAppleBounce } : emotionBodySpring}
           />
-          <ellipse cx="90" cy="88" rx="8" ry="10" fill="#e2e8f0" />
+          <ellipse cx="98" cy="90" rx="9" ry="11" fill={`url(#arm-${uid})`} />
         </>
       )}
 
-      <circle cx="60" cy="52" r="34" fill={`url(#body-${uid})`} stroke="#94a3b8" strokeWidth="1.5" />
-
-      <line x1="60" y1="18" x2="60" y2="8" stroke="#64748b" strokeWidth="2" />
-      <motion.circle
-        cx="60"
-        cy="6"
-        r="4"
-        fill={visuals.glowColor}
-        filter={`url(#glow-${uid})`}
-        animate={
-          visuals.antennaPulse && !reduceMotion
-            ? { opacity: [0.5, 1, 0.5], scale: [1, 1.15, 1] }
-            : { opacity: 0.55 }
-        }
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+      {/* Mushroom / pompadour hair cap */}
+      <ellipse cx="60" cy="38" rx="34" ry="28" fill={`url(#hair-${uid})`} />
+      {/* Soft fringe overlapping forehead */}
+      <path
+        d="M28 48 C32 58, 48 62, 60 60 C72 62, 88 58, 92 48 C88 52, 74 54, 60 52 C46 54, 32 52, 28 48Z"
+        fill="#4E342E"
       />
 
-      <rect x="32" y="34" width="56" height="40" rx="10" fill="#0f172a" />
+      <Eye cx={LEFT_EYE_X} shape={visuals.eyeShape} blinking={isBlinking} accent={visuals.glowColor} />
+      <Eye cx={RIGHT_EYE_X} shape={visuals.eyeShape} blinking={isBlinking} accent={visuals.glowColor} />
 
-      <Eye cx={44} shape={visuals.eyeShape} blinking={isBlinking} glow={visuals.glowColor} />
-      <Eye cx={76} shape={visuals.eyeShape} blinking={isBlinking} glow={visuals.glowColor} />
+      <Mouth shape={visuals.mouthShape} accent={visuals.glowColor} />
 
-      <Mouth shape={visuals.mouthShape} glow={visuals.glowColor} />
+      {/* Soft circular blush — always on like reference */}
+      <ellipse cx="32" cy="86" rx="8" ry="5" fill="#FDA4AF" opacity={visuals.blush ? 0.55 : 0.38} />
+      <ellipse cx="88" cy="86" rx="8" ry="5" fill="#FDA4AF" opacity={visuals.blush ? 0.55 : 0.38} />
 
-      {visuals.blush && (
-        <>
-          <motion.ellipse
-            cx="38"
-            cy="62"
-            rx="5"
-            ry="3"
-            fill="#f472b6"
-            opacity={0.4}
-            animate={{ opacity: [0.3, 0.55, 0.3] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-          <motion.ellipse
-            cx="82"
-            cy="62"
-            rx="5"
-            ry="3"
-            fill="#f472b6"
-            opacity={0.4}
-            animate={{ opacity: [0.3, 0.55, 0.3] }}
-            transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-          />
-        </>
-      )}
       {visuals.tear && (
         <motion.circle
-          cx="78"
-          cy="58"
-          r="2"
+          cx="82"
+          cy="78"
+          r="2.5"
           fill="#60a5fa"
-          animate={{ y: [0, 10], opacity: [1, 0] }}
+          animate={{ y: [0, 12], opacity: [1, 0] }}
           transition={{ duration: 1.4, repeat: Infinity, ease: "easeIn" }}
         />
       )}
       {visuals.sweat && (
         <motion.text
-          x="86"
-          y="40"
+          x="90"
+          y="56"
           fontSize="10"
           fill="#60a5fa"
-          animate={{ y: [38, 42, 38] }}
+          animate={{ y: [54, 58, 54] }}
           transition={{ duration: 1.5, repeat: Infinity }}
         >
           💧
@@ -342,11 +336,11 @@ export default function RobotFace({
       )}
       {emotion === "sleepy" && !reduceMotion && (
         <motion.text
-          x="82"
-          y="36"
+          x="86"
+          y="50"
           fontSize="12"
           fill={visuals.glowColor}
-          animate={{ opacity: [0, 1, 0], x: [82, 96, 82] }}
+          animate={{ opacity: [0, 1, 0], x: [86, 100, 86] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
         >
           z
@@ -365,7 +359,7 @@ export default function RobotFace({
     >
       {!reduceMotion && (
         <motion.div
-          className="pointer-events-none absolute inset-0 -m-6 rounded-full bg-blue-500/15 blur-2xl"
+          className="pointer-events-none absolute inset-0 -m-5 rounded-full bg-orange-300/25 blur-2xl"
           variants={glowPulse}
           animate="idle"
           initial="idle"
@@ -387,7 +381,7 @@ export default function RobotFace({
     return (
       <motion.div
         className={cn("relative select-none", className)}
-        style={{ width: dim, height: dim + 20 }}
+        style={{ width: dim, height: dim }}
         variants={robotHover}
         initial="rest"
         whileHover="hover"
@@ -401,7 +395,7 @@ export default function RobotFace({
   return (
     <motion.div
       className={cn("relative select-none", className)}
-      style={{ width: dim, height: dim + 20 }}
+      style={{ width: dim, height: dim }}
       initial={{ opacity: 0, scale: 0.92 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={emotionBodySpring}

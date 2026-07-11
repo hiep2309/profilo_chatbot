@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     "Developer",
     "AI",
     "Photography",
+    "Trần Xuân Hiệp",
     "WooJiMin",
   ],
 };
@@ -35,6 +36,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -44,6 +49,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`js ${dmSans.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;var t=s==="light"||s==="dark"?s:(d?"dark":"light");var r=document.documentElement;if(t==="dark"){r.setAttribute("data-theme","dark");r.classList.add("dark");r.style.colorScheme="dark";}else{r.removeAttribute("data-theme");r.classList.remove("dark");r.style.colorScheme="light";}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -13,42 +13,30 @@ export const DEFAULT_MEMORY: RobotMemory = {
   totalSlaps: 0,
 };
 
-export function loadMemory(): RobotMemory {
-  if (typeof window === "undefined") return DEFAULT_MEMORY;
+/** One-time migration from legacy standalone localStorage key. */
+export function loadLegacyMemory(): RobotMemory | null {
+  if (typeof window === "undefined") return null;
   try {
     const raw = localStorage.getItem(MEMORY_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_MEMORY, visitCount: 1 };
+    if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<RobotMemory>;
-    return { ...DEFAULT_MEMORY, ...parsed, visitCount: (parsed.visitCount ?? 0) + 1 };
+    return { ...DEFAULT_MEMORY, ...parsed, visitCount: Math.max(parsed.visitCount ?? 1, 1) };
   } catch {
-    return { ...DEFAULT_MEMORY, visitCount: 1 };
+    return null;
   }
-}
-
-export function saveMemory(memory: RobotMemory): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(MEMORY_STORAGE_KEY, JSON.stringify(memory));
 }
 
 export function recordInteraction(
   memory: RobotMemory,
   interactionId: InteractionId
 ): RobotMemory {
-  const next = {
+  return {
     ...memory,
     lastInteraction: new Date().toISOString(),
     lastInteractionId: interactionId,
     totalPets: interactionId === "pet" ? memory.totalPets + 1 : memory.totalPets,
     totalSlaps: interactionId === "slap" ? memory.totalSlaps + 1 : memory.totalSlaps,
   };
-  saveMemory(next);
-  return next;
-}
-
-export function setUserName(memory: RobotMemory, name: string): RobotMemory {
-  const next = { ...memory, userName: name.trim() || null };
-  saveMemory(next);
-  return next;
 }
 
 export function detectLanguage(text: string): "vi" | "en" | "ko" | null {

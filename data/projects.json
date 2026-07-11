@@ -13,7 +13,7 @@
       "title": "Thanh Nga Profilo",
       "description": "Website portfolio cá nhân — thiết kế hiện đại, responsive, deploy Vercel.",
       "tech": ["Next.js", "React", "Vercel"],
-      "url": "https://thanhnga-profilo-git-main-hiep2309s-projects.vercel.app/",
+      "url": "https://thanhnga-profilo.vercel.app",
       "highlights": ["Mobile-first", "Freelance project"]
     },
     {

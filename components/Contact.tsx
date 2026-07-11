@@ -1,6 +1,7 @@
 "use client";
 
 import { contactLinks, profile } from "@/lib/data";
+import { contactBrandIcons } from "@/components/ContactIcons";
 import Reveal from "./Reveal";
 
 export default function Contact() {
@@ -30,19 +31,24 @@ export default function Contact() {
         </Reveal>
         <Reveal>
           <div className="contact__grid">
-            {contactLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="contact__card"
-                target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-              >
-                <span className="contact__icon">{link.icon}</span>
-                <span className="contact__label">{link.label}</span>
-                <span className="contact__value">{link.value}</span>
-              </a>
-            ))}
+            {contactLinks.map((link) => {
+              const Icon = contactBrandIcons[link.id];
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  className={`contact__card contact__card--${link.id}`}
+                  target={link.href.startsWith("mailto") ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                >
+                  <span className="contact__icon" aria-hidden>
+                    {Icon ? <Icon className="contact__icon-svg" /> : null}
+                  </span>
+                  <span className="contact__label">{link.label}</span>
+                  <span className="contact__value">{link.value}</span>
+                </a>
+              );
+            })}
           </div>
         </Reveal>
         <Reveal>

@@ -2,24 +2,35 @@
 
 import { useEffect } from "react";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
-import { loadMemory } from "@/components/AICompanion/Memory";
-import { detectLanguage } from "@/components/AICompanion/Memory";
+import {
+  loadLegacyMemory,
+  detectLanguage,
+  MEMORY_STORAGE_KEY,
+} from "@/components/AICompanion/Memory";
 
-export function useRobotMemory() {
-  const memory = useCompanionStore((s) => s.memory);
+/** Run once at AICompanion mount — migrates legacy localStorage key. */
+export function useRobotMemoryInit() {
   const setMemory = useCompanionStore((s) => s.setMemory);
-  const friendship = useCompanionStore((s) => s.friendship);
 
   useEffect(() => {
     const stored = useCompanionStore.getState().memory;
-    if (stored.visitCount === 0) {
-      const loaded = loadMemory();
-      setMemory(loaded);
-      if (loaded.visitCount <= 1) {
-        useCompanionStore.getState().showVoiceBubble("Hi! 👋 I'm your AI companion!");
-      }
+    if (stored.visitCount > 0) return;
+
+    const legacy = loadLegacyMemory();
+    if (legacy) {
+      setMemory(legacy);
+      localStorage.removeItem(MEMORY_STORAGE_KEY);
+      return;
     }
+
+    setMemory({ ...stored, visitCount: 1 });
+    useCompanionStore.getState().showVoiceBubble("Hi! 👋 I'm your AI companion!");
   }, [setMemory]);
+}
+
+export function useRobotMemoryActions() {
+  const memory = useCompanionStore((s) => s.memory);
+  const setMemory = useCompanionStore((s) => s.setMemory);
 
   const rememberLanguage = (text: string) => {
     const lang = detectLanguage(text);
@@ -47,5 +58,5 @@ export function useRobotMemory() {
     return null;
   };
 
-  return { memory, friendship, rememberLanguage, extractName };
+  return { rememberLanguage, extractName };
 }

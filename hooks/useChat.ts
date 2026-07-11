@@ -2,7 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls } from "ai";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { executeClientTool } from "@/lib/tools/client-executor";
 import { clientToolNames, type PortfolioToolName } from "@/lib/tools/portfolio-tools";
 import { useConversationStore, useConversationHydrated } from "@/hooks/useChatStore";
@@ -21,23 +21,17 @@ export const SUGGESTED_QUESTIONS: SuggestedQuestion[] = [
   { id: "gallery", label: "Show photo gallery", prompt: "Tell me about your photography and creative work" },
 ];
 
+const PERSIST_DEBOUNCE_MS = 400;
+
 export function usePortfolioChat() {
   const hydrated = useConversationHydrated();
-  const {
-    persistedMessages,
-    sessions,
-    activeSessionId,
-    setPersistedMessages,
-    archiveAndClear,
-    loadSession,
-    chatId,
-  } = useConversationStore();
-
-  useEffect(() => {
-    const markHydrated = () => useConversationStore.getState().setHasHydrated(true);
-    if (useConversationStore.persist.hasHydrated()) markHydrated();
-    return useConversationStore.persist.onFinishHydration(markHydrated);
-  }, []);
+  const persistedMessages = useConversationStore((s) => s.persistedMessages);
+  const sessions = useConversationStore((s) => s.sessions);
+  const activeSessionId = useConversationStore((s) => s.activeSessionId);
+  const chatId = useConversationStore((s) => s.chatId);
+  const setPersistedMessages = useConversationStore((s) => s.setPersistedMessages);
+  const archiveAndClear = useConversationStore((s) => s.archiveAndClear);
+  const loadSession = useConversationStore((s) => s.loadSession);
 
   const transport = useMemo(
     () =>
@@ -80,7 +74,9 @@ export function usePortfolioChat() {
     },
   });
 
-  // Sync hydrated store → chat when localStorage loads
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
   useEffect(() => {
     if (!hydrated) return;
     if (persistedMessages.length > 0 && messages.length === 0) {
@@ -88,11 +84,19 @@ export function usePortfolioChat() {
     }
   }, [hydrated, persistedMessages, messages.length, setMessages]);
 
-  // Persist while idle (covers edge cases outside onFinish)
+  const persistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
-    if (status === "ready" && messages.length > 0) {
+    if (status !== "ready" || messages.length === 0) return;
+
+    if (persistTimerRef.current) clearTimeout(persistTimerRef.current);
+    persistTimerRef.current = setTimeout(() => {
       setPersistedMessages(messages);
-    }
+    }, PERSIST_DEBOUNCE_MS);
+
+    return () => {
+      if (persistTimerRef.current) clearTimeout(persistTimerRef.current);
+    };
   }, [messages, status, setPersistedMessages]);
 
   const send = useCallback(
@@ -103,9 +107,9 @@ export function usePortfolioChat() {
   );
 
   const clear = useCallback(() => {
-    archiveAndClear(messages);
+    archiveAndClear(messagesRef.current);
     setMessages([]);
-  }, [archiveAndClear, messages, setMessages]);
+  }, [archiveAndClear, setMessages]);
 
   const openSession = useCallback(
     (sessionId: string) => {

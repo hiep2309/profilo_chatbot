@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import FriendshipCard from "./FriendshipCard";
 import { SUGGESTED_QUESTIONS } from "@/hooks/useChat";
-import { useRobotMemory } from "@/hooks/useRobotMemory";
+import { useCompanionStore } from "@/hooks/useCompanionStore";
 import { groupSessionsByDate } from "@/lib/conversation-utils";
 import type { ConversationSession } from "@/types/chat";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ export default function ChatSidebar({
   onToggle,
   className,
 }: ChatSidebarProps) {
-  const { memory } = useRobotMemory();
+  const memory = useCompanionStore((s) => s.memory);
   const grouped = groupSessionsByDate(sessions);
 
   if (collapsed) {

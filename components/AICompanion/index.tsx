@@ -5,12 +5,14 @@ import { AnimatePresence } from "framer-motion";
 import FloatingRobot from "./FloatingRobot";
 import InteractionMenu from "./InteractionMenu";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
-import { useRobotMemory } from "@/hooks/useRobotMemory";
+import { useEmotionScheduler } from "@/hooks/useEmotion";
+import { useRobotMemoryInit } from "@/hooks/useRobotMemory";
 
 const ChatWindow = dynamic(() => import("./ChatWindow"), { ssr: false });
 
 export default function AICompanion() {
-  useRobotMemory();
+  useEmotionScheduler();
+  useRobotMemoryInit();
 
   const isChatOpen = useCompanionStore((s) => s.isChatOpen);
   const menuOpen = useCompanionStore((s) => s.menuOpen);

@@ -8,16 +8,6 @@ export type ModalType = "contact" | "instagram" | "phone" | null;
 
 const MAX_SESSIONS = 24;
 
-interface ChatUIState {
-  isOpen: boolean;
-  isDark: boolean;
-  estimatedMs: number | null;
-  setOpen: (open: boolean) => void;
-  toggleOpen: () => void;
-  setDark: (dark: boolean) => void;
-  setEstimatedMs: (ms: number | null) => void;
-}
-
 interface ModalState {
   activeModal: ModalType;
   openModal: (modal: Exclude<ModalType, null>) => void;
@@ -35,18 +25,7 @@ interface ConversationState {
   archiveAndClear: (currentMessages: UIMessage[]) => void;
   loadSession: (sessionId: string) => UIMessage[] | null;
   upsertActiveSession: (messages: UIMessage[]) => void;
-  clearConversation: () => void;
 }
-
-export const useChatUI = create<ChatUIState>((set) => ({
-  isOpen: false,
-  isDark: false,
-  estimatedMs: null,
-  setOpen: (open) => set({ isOpen: open }),
-  toggleOpen: () => set((s) => ({ isOpen: !s.isOpen })),
-  setDark: (dark) => set({ isDark: dark }),
-  setEstimatedMs: (ms) => set({ estimatedMs: ms }),
-}));
 
 export const useModalStore = create<ModalState>((set) => ({
   activeModal: null,
@@ -114,10 +93,6 @@ export const useConversationStore = create<ConversationState>()(
           activeSessionId: session.id,
         });
         return session.messages;
-      },
-
-      clearConversation: () => {
-        set({ persistedMessages: [], activeSessionId: null });
       },
     }),
     {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects } from "@/lib/data";
 import Reveal from "./Reveal";
 
@@ -13,6 +14,15 @@ export default function Projects() {
           {projects.map((project) => (
             <Reveal key={project.title} className="project-card">
               <div className={`project-card__visual ${project.visual}`}>
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={`Screenshot — ${project.title}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 280px"
+                    className="project-card__image"
+                  />
+                ) : null}
                 <span className="project-card__num">{project.num}</span>
               </div>
               <div className="project-card__body">

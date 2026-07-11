@@ -18,7 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePortfolioChat } from "@/hooks/useChat";
 import { useEmotion } from "@/hooks/useEmotion";
 import { useFriendship } from "@/hooks/useFriendship";
-import { useRobotMemory } from "@/hooks/useRobotMemory";
+import { useRobotMemoryActions } from "@/hooks/useRobotMemory";
 import { useCompanionStore } from "@/hooks/useCompanionStore";
 import { useLongPress } from "@/hooks/useLongPress";
 import { emotionLabels } from "@/components/AICompanion/tokens";
@@ -33,12 +33,20 @@ interface ChatWindowProps {
 
 export default function ChatWindow({ onClose, onOpenMenu }: ChatWindowProps) {
   const [input, setInput] = useState("");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    setSidebarOpen(mq.matches);
+    const onChange = () => setSidebarOpen(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { messages, send, regenerate, clear, openSession, sessions, activeSessionId, isLoading, isStreaming, error, hydrated } = usePortfolioChat();
   const { emotion, isBlinking, setThinking, setHappy } = useEmotion();
+  const { rememberLanguage, extractName } = useRobotMemoryActions();
   const { mood, friendship } = useFriendship();
-  const { rememberLanguage, extractName } = useRobotMemory();
   const voiceBubble = useCompanionStore((s) => s.voiceBubble);
   const soundMuted = useCompanionStore((s) => s.soundMuted);
   const setSoundMuted = useCompanionStore((s) => s.setSoundMuted);
@@ -116,12 +124,16 @@ export default function ChatWindow({ onClose, onOpenMenu }: ChatWindowProps) {
         animate="visible"
         exit="exit"
         className={cn(
-          "companion-root fixed z-[300] flex overflow-hidden rounded-3xl border border-white/[0.08]",
+          "companion-root fixed z-[300] flex overflow-hidden border border-white/[0.08]",
           "shadow-[0_32px_100px_rgba(0,0,0,0.55),0_0_0_1px_rgba(59,130,246,0.08)]",
-          "inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] top-[calc(0.75rem+env(safe-area-inset-top))]",
-          "sm:inset-x-auto sm:bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:right-[calc(1rem+env(safe-area-inset-right))] sm:top-auto",
-          "sm:h-[min(720px,calc(100dvh-2rem))] sm:w-[min(880px,calc(100vw-2rem))]",
-          "bg-[#0a0e1a] text-slate-100 backdrop-blur-2xl"
+          "bg-[#0a0e1a] text-slate-100 backdrop-blur-2xl",
+          /* Mobile: near full-screen sheet */
+          "inset-x-0 bottom-0 top-[max(0.5rem,env(safe-area-inset-top))] rounded-t-3xl rounded-b-none",
+          /* Tablet+ */
+          "sm:inset-x-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-[max(1rem,env(safe-area-inset-right))] sm:top-auto",
+          "sm:h-[min(720px,calc(100dvh-2rem))] sm:w-[min(880px,calc(100vw-2rem))] sm:rounded-3xl",
+          /* Small phones */
+          "max-sm:pb-[env(safe-area-inset-bottom)]"
         )}
       >
         {/* Sidebar — hidden on small screens unless toggled */}
@@ -140,25 +152,25 @@ export default function ChatWindow({ onClose, onOpenMenu }: ChatWindowProps) {
         {/* Main chat column */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Header */}
-          <header className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
-            <div className="flex items-center gap-3">
-              <div className="relative cursor-pointer touch-none" {...robotHandlers}>
+          <header className="flex shrink-0 items-center justify-between gap-2 border-b border-white/[0.06] px-3 py-2.5 sm:px-4 sm:py-3">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <div className="relative shrink-0 cursor-pointer touch-none" {...robotHandlers}>
                 <VoiceBubble text={voiceBubble} />
                 <RobotFace emotion={emotion} isBlinking={isBlinking} size="sm" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-semibold text-white">Hiệp AI Companion</h2>
-                  <Badge variant="success" className="text-[10px]">
+                  <h2 className="truncate text-sm font-semibold text-white">Hiệp AI</h2>
+                  <Badge variant="success" className="shrink-0 text-[10px]">
                     {emotionLabels[emotion] ?? "Online"}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="hidden truncate text-xs text-slate-500 sm:block">
                   RAG-powered · Friendship {friendship}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-0.5">
+            <div className="flex shrink-0 items-center gap-0.5">
               <Button
                 variant="ghost"
                 size="icon"
@@ -187,29 +199,29 @@ export default function ChatWindow({ onClose, onOpenMenu }: ChatWindowProps) {
           </header>
 
           {/* Messages */}
-          <ScrollArea ref={scrollRef} className="flex-1 px-4 py-4">
+          <ScrollArea ref={scrollRef} className="min-h-0 flex-1 px-3 py-3 sm:px-4 sm:py-4">
             {!hydrated ? (
-              <div className="flex h-full min-h-[200px] items-center justify-center">
+              <div className="flex h-full min-h-[160px] items-center justify-center sm:min-h-[200px]">
                 <ThinkingWave label="Loading conversation…" />
               </div>
             ) : messages.length === 0 ? (
-              <div className="flex h-full min-h-[200px] flex-col items-center justify-center gap-6 py-8 text-center">
+              <div className="flex h-full min-h-[160px] flex-col items-center justify-center gap-4 py-6 text-center sm:min-h-[200px] sm:gap-6 sm:py-8">
                 <motion.div
                   initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 24 }}
                 >
-                  <RobotFace emotion={emotion} isBlinking={isBlinking} size="md" />
+                  <RobotFace emotion={emotion} isBlinking={isBlinking} size="md" className="max-sm:scale-90" />
                 </motion.div>
-                <div className="max-w-sm space-y-2">
+                <div className="max-w-sm space-y-2 px-2">
                   <p className="text-sm text-slate-300">
                     {isIgnoring ? "😤 I'm ignoring you right now…" : greeting}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="hidden text-xs text-slate-500 sm:block">
                     Long-press the robot for fun interactions
                   </p>
                 </div>
-                <QuickPrompts onSelect={handleSuggestion} disabled={isLoading} />
+                <QuickPrompts onSelect={handleSuggestion} disabled={isLoading} className="w-full max-w-sm px-1" />
               </div>
             ) : (
               <div className="space-y-5">
@@ -252,16 +264,16 @@ export default function ChatWindow({ onClose, onOpenMenu }: ChatWindowProps) {
           </ScrollArea>
 
           {/* Input */}
-          <footer className="border-t border-white/[0.06] p-3">
-            <div className="flex items-end gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-2">
+          <footer className="shrink-0 border-t border-white/[0.06] p-2.5 sm:p-3">
+            <div className="flex items-end gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-1.5 sm:p-2">
               <Textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                placeholder="Ask about projects, skills, contact…"
+                placeholder="Hỏi về dự án, skills…"
                 disabled={isLoading || isIgnoring}
-                className="min-h-[44px] flex-1 border-0 bg-transparent focus-visible:ring-0"
+                className="min-h-[44px] max-h-[120px] flex-1 resize-none border-0 bg-transparent text-base focus-visible:ring-0 sm:text-sm"
               />
               <Button
                 onClick={() => void handleSubmit()}

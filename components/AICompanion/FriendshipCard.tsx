@@ -32,15 +32,15 @@ export default function FriendshipCard({ compact, className }: FriendshipCardPro
           animate={mood === "bestie" ? { scale: [1, 1.15, 1] } : {}}
           transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Heart className={cn("h-3.5 w-3.5", mood === "bestie" ? "text-pink-400" : "text-blue-400")} />
+          <Heart className={cn("h-3.5 w-3.5", mood === "bestie" ? "text-pink-400" : "text-[var(--accent)]")} />
         </motion.div>
         <div className="min-w-0 flex-1">
-          <div className="mb-1 flex items-center justify-between text-[10px] text-slate-400">
+          <div className="mb-1 flex items-center justify-between text-[10px] text-[var(--text-muted)]">
             <span>Lv.{level}</span>
             <motion.span
               key={friendship}
-              initial={{ scale: 1.2, color: "#60a5fa" }}
-              animate={{ scale: 1, color: "#94a3b8" }}
+              initial={{ scale: 1.2, color: "var(--accent)" }}
+              animate={{ scale: 1, color: "var(--text-muted)" }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
             >
               {friendship}/100

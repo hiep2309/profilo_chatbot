@@ -34,12 +34,12 @@ export const springSnappy = springAppleSnappy;
 export const springSoft = springAppleSoft;
 export const springBouncy = springAppleBounce;
 
-/** Continuous idle float — slow sine-like Y drift */
+/** Continuous idle float — soft bouncy drift like Douyin mascot */
 export const robotFloatY: Variants = {
   idle: {
-    y: [0, -10, -4, -12, 0],
+    y: [0, -12, -5, -14, 0],
     transition: {
-      duration: 4.8,
+      duration: 3.6,
       repeat: Infinity,
       ease: [0.45, 0, 0.55, 1],
       times: [0, 0.25, 0.5, 0.75, 1],
@@ -60,12 +60,13 @@ export const robotFloatY: Variants = {
   },
 };
 
-/** Subtle chest breathing — scale on a slower loop */
+/** Subtle squish breathing — bun-like bounce */
 export const robotBreathe: Variants = {
   idle: {
-    scale: [1, 1.028, 1.012, 1.032, 1],
+    scaleX: [1, 1.02, 0.99, 1.03, 1],
+    scaleY: [1, 0.98, 1.03, 0.97, 1],
     transition: {
-      duration: 3.6,
+      duration: 3.2,
       repeat: Infinity,
       ease: [0.42, 0, 0.58, 1],
       times: [0, 0.3, 0.55, 0.8, 1],

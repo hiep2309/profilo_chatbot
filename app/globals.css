@@ -43,12 +43,14 @@
   --border: #e5e0d9;
   --shadow: 0 4px 24px rgba(26, 26, 26, 0.06);
   --shadow-lg: 0 12px 48px rgba(26, 26, 26, 0.1);
+  --header-bg: rgba(250, 249, 247, 0.85);
   --radius: 12px;
   --radius-lg: 20px;
   --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   --header-h: 72px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
@@ -63,6 +65,8 @@
   --border: #333028;
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.4);
+  --header-bg: rgba(18, 17, 16, 0.85);
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -91,6 +95,11 @@ body.nav-open {
   overflow: hidden;
 }
 
+body.nav-open .companion-dock {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .container {
   max-width: 1120px;
   margin: 0 auto;
@@ -117,18 +126,14 @@ img {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  z-index: 400;
   height: var(--header-h);
   padding-top: env(safe-area-inset-top, 0px);
-  background: rgba(250, 249, 247, 0.85);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition), background var(--transition);
-}
-
-[data-theme="dark"] .header {
-  background: rgba(18, 17, 16, 0.85);
 }
 
 .header.scrolled {
@@ -153,6 +158,13 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .nav__link {
@@ -620,6 +632,21 @@ img {
   display: flex;
   align-items: flex-end;
   padding: 24px;
+  overflow: hidden;
+}
+
+.project-card__image {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-card__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.08) 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .project-card__visual--1 {
@@ -635,6 +662,8 @@ img {
 }
 
 .project-card__num {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-serif);
   font-size: 4rem;
   color: rgba(255, 255, 255, 0.3);
@@ -1020,7 +1049,52 @@ img {
 }
 
 .contact__icon {
-  font-size: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  line-height: 0;
+}
+
+.contact__icon-svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+  transition: transform var(--transition);
+}
+
+.contact__card:hover .contact__icon-svg {
+  transform: scale(1.08);
+}
+
+.contact__card--email:hover {
+  border-color: #EA4335;
+}
+
+.contact__card--facebook:hover {
+  border-color: #1877F2;
+}
+
+.contact__card--linkedin:hover {
+  border-color: #0A66C2;
+}
+
+.contact__card--github:hover {
+  border-color: #181717;
+}
+
+[data-theme="dark"] .contact__card--github:hover {
+  border-color: #f0f0f0;
+}
+
+[data-theme="dark"] .contact-brand-github-bg {
+  fill: #f0f0f0;
+}
+
+[data-theme="dark"] .contact-brand-github-mark {
+  fill: #181717;
 }
 
 .contact__label {
@@ -1094,19 +1168,38 @@ img {
 }
 
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--bg-alt);
   border: 1px solid var(--border);
   border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  font-size: 1.25rem;
+  width: 40px;
+  height: 40px;
+  color: var(--text);
   cursor: pointer;
-  transition: all var(--transition);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition), color var(--transition);
+}
+
+.theme-toggle__icon {
+  display: inline-flex;
+  line-height: 0;
 }
 
 .theme-toggle:hover {
   border-color: var(--accent);
-  transform: rotate(20deg);
+  color: var(--accent);
+  transform: rotate(12deg);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav__theme-toggle {
+  width: 40px;
+  height: 40px;
 }
 
 /* ---- Animations (chỉ ẩn khi JS bật — tránh trang trống) ---- */
@@ -1198,6 +1291,7 @@ html.js .reveal.visible {
 
   .nav__toggle {
     display: flex;
+    z-index: 402;
   }
 
   .nav__menu {
@@ -1206,10 +1300,11 @@ html.js .reveal.visible {
     left: 0;
     right: 0;
     bottom: 0;
+    z-index: 401;
     background: var(--bg);
     flex-direction: column;
     align-items: stretch;
-    padding: 20px 16px 32px;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
     gap: 4px;
     transform: translateX(100%);
     opacity: 0;
@@ -1248,7 +1343,7 @@ html.js .reveal.visible {
   }
 
   .section--contact {
-    padding-bottom: 100px;
+    padding-bottom: 120px;
   }
 
   .section__header {
@@ -1265,7 +1360,7 @@ html.js .reveal.visible {
   }
 
   .hero__content {
-    padding: 48px 0 80px;
+    padding: 48px 0 100px;
   }
 
   .hero__badge {
@@ -1273,6 +1368,7 @@ html.js .reveal.visible {
     padding: 6px 12px;
     line-height: 1.4;
     max-width: 100%;
+    white-space: normal;
   }
 
   .hero__title {
@@ -1332,12 +1428,17 @@ html.js .reveal.visible {
     padding: 6px 12px;
   }
 
+  .project-card__visual {
+    min-height: 160px;
+    aspect-ratio: 16 / 10;
+  }
+
   .project-card__body {
-    padding: 24px 20px;
+    padding: 20px 16px 24px;
   }
 
   .project-card__body h3 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
 
   .project-card__tags {
@@ -1345,13 +1446,14 @@ html.js .reveal.visible {
   }
 
   .project-card__links {
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
   }
 
   .project-card__num {
-    font-size: 3rem;
+    font-size: 2.75rem;
   }
 
   .timeline {
@@ -1415,8 +1517,14 @@ html.js .reveal.visible {
   }
 
   .contact__icon {
-    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
+  }
+
+  .contact__icon-svg {
+    width: 36px;
+    height: 36px;
   }
 
   .contact__label,

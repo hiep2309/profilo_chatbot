@@ -1,5 +1,5 @@
 export const profile = {
-  name: "WooJiMin",
+  name: "Trần Xuân Hiệp (WooJiMin)",
   school: "Mokwon University",
   location: "Daejeon, Hàn Quốc",
   major: "Khoa học Máy tính & Tiếng Anh",
@@ -65,6 +65,7 @@ export const projects = [
   {
     num: "01",
     visual: "project-card__visual--1",
+    image: "/projects/vn-insight.png",
     tags: ["Next.js", "AI", "Vercel"],
     title: "VN Insight — Du lịch Việt Nam",
     description:
@@ -80,6 +81,7 @@ export const projects = [
   {
     num: "02",
     visual: "project-card__visual--2",
+    image: "/projects/thanh-nga-profilo.png",
     tags: ["Next.js", "React", "Vercel"],
     title: "Thanh Nga Profilo",
     description:
@@ -89,14 +91,15 @@ export const projects = [
       "Deploy & quản lý trên Vercel",
       "Dự án freelance / cộng tác thực tế",
     ],
-    demo: "https://thanhnga-profilo-git-main-hiep2309s-projects.vercel.app/",
+    demo: "https://thanhnga-profilo.vercel.app",
     github: "#",
   },
   {
     num: "03",
     visual: "project-card__visual--3",
+    image: "/projects/profilo.png",
     tags: ["Next.js", "React", "TypeScript"],
-    title: "WooJiMin Portfolio",
+    title: "Trần Xuân Hiệp Portfolio",
     description:
       "Website portfolio cá nhân — responsive, dark mode, scroll animation và chatbot woojimin trả lời FAQ về bản thân.",
     results: ["100% responsive trên mobile/tablet/desktop", "Chatbot AI mini tích hợp sẵn"],
@@ -159,8 +162,28 @@ export const certifications = [
 ];
 
 export const contactLinks = [
-  { icon: "✉️", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { icon: "👤", label: "Facebook", value: "facebook.com/GhostDider", href: profile.facebook },
-  { icon: "💼", label: "LinkedIn", value: "linkedin.com/in/yourprofile", href: profile.linkedin },
-  { icon: "💻", label: "GitHub", value: "github.com/hiep2309", href: profile.github },
-];
+  {
+    id: "email",
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    value: "facebook.com/GhostDider",
+    href: profile.facebook,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    value: "linkedin.com/in/yourprofile",
+    href: profile.linkedin,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    value: "github.com/hiep2309",
+    href: profile.github,
+  },
+] as const;

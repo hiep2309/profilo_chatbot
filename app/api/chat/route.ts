@@ -5,8 +5,11 @@ import { retrieveContext } from "@/lib/rag/retriever";
 import { buildSystemPrompt } from "@/lib/prompts/system";
 import { portfolioTools } from "@/lib/tools/portfolio-tools";
 import { getMessageText } from "@/lib/message-utils";
+import { validateChatRequest, CHAT_MESSAGE_LIMIT } from "@/lib/api/chat-schema";
 
 export const maxDuration = 60;
+
+const GREETING_PATTERN = /^(hi|hello|hey|xin chào|chào|안녕)[\s!.?]*$/i;
 
 function getLastUserQuery(messages: UIMessage[]): string {
   for (let i = messages.length - 1; i >= 0; i--) {
@@ -17,10 +20,30 @@ function getLastUserQuery(messages: UIMessage[]): string {
   return "";
 }
 
+function trimMessages(messages: UIMessage[]): UIMessage[] {
+  if (messages.length <= CHAT_MESSAGE_LIMIT) return messages;
+  const system = messages.filter((m) => m.role === "system");
+  const rest = messages.filter((m) => m.role !== "system");
+  const trimmed = rest.slice(-CHAT_MESSAGE_LIMIT);
+  return [...system, ...trimmed];
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { messages, companion }: { messages: UIMessage[]; companion?: CompanionContext } = body;
+    const validated = validateChatRequest(body);
+
+    if (!validated.ok) {
+      return new Response(JSON.stringify({ error: validated.error }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const { messages: rawMessages, companion } = validated.data as {
+      messages: UIMessage[];
+      companion?: CompanionContext;
+    };
 
     if (!process.env.OPENAI_API_KEY) {
       return new Response(
@@ -31,8 +54,13 @@ export async function POST(req: Request) {
       );
     }
 
+    const messages = trimMessages(rawMessages);
     const query = getLastUserQuery(messages);
-    const { context, sources } = await retrieveContext(query || "about profile", 6);
+    const skipRag = !query || GREETING_PATTERN.test(query.trim());
+
+    const { context, sources } = skipRag
+      ? { context: "", sources: [] as string[] }
+      : await retrieveContext(query, 6);
 
     const result = streamText({
       model: openai(DEFAULT_MODEL),
@@ -53,9 +81,7 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error("[chat/rag]", error);
     return new Response(
-      JSON.stringify({
-        error: error instanceof Error ? error.message : "Chat request failed",
-      }),
+      JSON.stringify({ error: "Chat request failed" }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }

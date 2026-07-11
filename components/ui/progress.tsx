@@ -12,12 +12,12 @@ function Progress({ value, max = 100, className, indicatorClassName, ...props }:
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
   return (
     <div
-      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-white/5", className)}
+      className={cn("relative h-2 w-full overflow-hidden rounded-full bg-[var(--border)]", className)}
       {...props}
     >
       <div
         className={cn(
-          "h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-500 ease-out",
+          "h-full rounded-full bg-[var(--accent)] transition-all duration-500 ease-out",
           indicatorClassName
         )}
         style={{ width: `${pct}%` }}

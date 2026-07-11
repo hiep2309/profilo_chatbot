@@ -1,10 +1,11 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Mail, Phone, Globe, ExternalLink } from "lucide-react";
+import { X, Phone } from "lucide-react";
 import contact from "@/data/contact.json";
 import about from "@/data/about.json";
 import { useModalStore } from "@/hooks/useChatStore";
+import { EmailIcon, FacebookIcon, GitHubIcon, LinkedInIcon } from "@/components/ContactIcons";
 import { cn } from "@/lib/utils";
 
 function ModalShell({
@@ -72,7 +73,7 @@ function LinkRow({
 }) {
   const inner = (
     <div className="flex items-center gap-3 rounded-2xl border border-black/5 p-3 dark:border-white/10">
-      <span className="text-[#c45d3e]">{icon}</span>
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center">{icon}</span>
       <div className="min-w-0">
         <p className="text-xs text-zinc-500">{label}</p>
         <p className="truncate text-sm font-medium">{value}</p>
@@ -98,13 +99,33 @@ export default function PortfolioModals({ isDark }: { isDark?: boolean }) {
       {activeModal === "contact" && (
         <ModalShell title="Contact Hiệp" onClose={closeModal} isDark={isDark}>
           <div className="space-y-2">
-            <LinkRow icon={<Mail className="h-4 w-4" />} label="Email" value={contact.email} href={`mailto:${contact.email}`} />
-            <LinkRow icon={<Globe className="h-4 w-4" />} label="Facebook" value="GhostDider" href={contact.facebook} />
+            <LinkRow
+              icon={<EmailIcon className="h-7 w-7" />}
+              label="Email"
+              value={contact.email}
+              href={`mailto:${contact.email}`}
+            />
+            <LinkRow
+              icon={<FacebookIcon className="h-7 w-7" />}
+              label="Facebook"
+              value="GhostDider"
+              href={contact.facebook}
+            />
             {contact.github !== "https://github.com/yourusername" && (
-              <LinkRow icon={<ExternalLink className="h-4 w-4" />} label="GitHub" value="GitHub" href={contact.github} />
+              <LinkRow
+                icon={<GitHubIcon className="h-7 w-7" />}
+                label="GitHub"
+                value="GitHub"
+                href={contact.github}
+              />
             )}
             {contact.linkedin !== "https://linkedin.com/in/yourprofile" && (
-              <LinkRow icon={<ExternalLink className="h-4 w-4" />} label="LinkedIn" value="LinkedIn" href={contact.linkedin} />
+              <LinkRow
+                icon={<LinkedInIcon className="h-7 w-7" />}
+                label="LinkedIn"
+                value="LinkedIn"
+                href={contact.linkedin}
+              />
             )}
           </div>
         </ModalShell>
@@ -113,7 +134,12 @@ export default function PortfolioModals({ isDark }: { isDark?: boolean }) {
       {activeModal === "instagram" && (
         <ModalShell title="Instagram" onClose={closeModal} isDark={isDark}>
           {contact.instagram ? (
-            <LinkRow icon={<ExternalLink className="h-4 w-4" />} label="Instagram" value="@profile" href={contact.instagram} />
+            <LinkRow
+              icon={<span className="text-lg">📷</span>}
+              label="Instagram"
+              value="@profile"
+              href={contact.instagram}
+            />
           ) : (
             <p className="text-sm text-zinc-500">
               Instagram is not available in the portfolio yet. Contact via email or Facebook.

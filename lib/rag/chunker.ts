@@ -10,14 +10,17 @@ import gallery from "@/data/gallery.json";
 import blog from "@/data/blog.json";
 import type { DocumentChunk } from "./types";
 
+let chunkSeq = 0;
+
 function chunk(
   source: string,
   section: string,
   content: string,
   metadata?: Record<string, string>
 ): DocumentChunk {
+  chunkSeq += 1;
   return {
-    id: `${source}:${section}:${content.slice(0, 24).replace(/\s/g, "_")}`,
+    id: `${source}:${section}:${chunkSeq}`,
     source,
     section,
     content,
@@ -26,6 +29,7 @@ function chunk(
 }
 
 export function buildDocumentChunks(): DocumentChunk[] {
+  chunkSeq = 0;
   const chunks: DocumentChunk[] = [];
 
   chunks.push(
